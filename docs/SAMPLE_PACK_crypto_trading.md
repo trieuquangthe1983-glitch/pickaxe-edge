@@ -14,80 +14,41 @@ _Where demand has been validated, where supply is empty, and the exact hooks tha
 5. **Hot / Dead / Emerging topic taxonomy** for your niche
 6. **20-question Edge Audit** to score your own differentiation
 7. **Honest failure modes** — when this pack will be wrong, and how to detect it
+8. **30-day execution calendar** — every day's slot, hook, and CTA pre-assigned
 
 
 ## 1. Top arbitrage opportunities (CURRENT)
 
-| # | Topic | Source -> Target | Demand | Supply | Score | EV | Difficulty |
+| # | Topic | Source -> Target | Demand | Supply | Difficulty | Fit | EV |
 |---|---|---|---|---|---|---|---|
-| 1 | 60 sec liquidation cascade | tiktok -> linkedin | 0.92 | 0 | 0.81 | 0.70 | 0.25 |
-| 2 | funding rate arbitrage explained | twitter -> linkedin | 0.82 | 1 | 0.74 | 0.69 | 0.15 |
-| 3 | btc spot etf flow analysis | youtube -> tiktok | 0.85 | 1 | 0.73 | 0.64 | 0.25 |
-| 4 | btc spot etf flow analysis | twitter -> linkedin | 0.88 | 8 | 0.68 | 0.63 | 0.15 |
-| 5 | btc spot etf flow analysis | twitter -> tiktok | 0.88 | 1 | 0.71 | 0.59 | 0.35 |
-| 6 | perp basis decay 101 | substack -> linkedin | 0.81 | 0 | 0.69 | 0.59 | 0.30 |
-| 7 | funding rate arbitrage explained | youtube -> tiktok | 0.78 | 2 | 0.66 | 0.57 | 0.25 |
-| 8 | funding rate arbitrage explained | youtube -> linkedin | 0.78 | 1 | 0.65 | 0.55 | 0.30 |
-| 9 | funding rate arbitrage explained | twitter -> tiktok | 0.82 | 2 | 0.65 | 0.54 | 0.35 |
-| 10 | 60 sec liquidation cascade | twitter -> linkedin | 0.62 | 0 | 0.57 | 0.53 | 0.15 |
-| 11 | funding rate arbitrage explained | twitter -> substack | 0.82 | 6 | 0.61 | 0.52 | 0.30 |
-| 12 | btc spot etf flow analysis | youtube -> linkedin | 0.85 | 8 | 0.61 | 0.52 | 0.30 |
-| 13 | perp basis decay 101 | twitter -> linkedin | 0.60 | 0 | 0.56 | 0.51 | 0.15 |
-| 14 | exchange counterparty risk | reddit -> substack | 0.72 | 4 | 0.58 | 0.51 | 0.25 |
-| 15 | 60 sec liquidation cascade | youtube -> linkedin | 0.70 | 0 | 0.59 | 0.51 | 0.30 |
-| 16 | funding rate arbitrage explained | substack -> linkedin | 0.71 | 1 | 0.59 | 0.50 | 0.30 |
-| 17 | exchange counterparty risk | twitter -> linkedin | 0.68 | 7 | 0.54 | 0.50 | 0.15 |
-| 18 | perp basis decay 101 | substack -> reddit | 0.81 | 3 | 0.61 | 0.49 | 0.40 |
-| 19 | exchange counterparty risk | twitter -> tiktok | 0.68 | 0 | 0.56 | 0.46 | 0.35 |
-| 20 | exchange counterparty risk | twitter -> substack | 0.68 | 4 | 0.53 | 0.45 | 0.30 |
+| 1 | btc spot etf flow analysis | youtube -> tiktok | 0.85 | 1 | 0.25 | coherent | 0.64 |
+| 2 | btc spot etf flow analysis | twitter -> tiktok | 0.88 | 1 | 0.35 | coherent | 0.59 |
+| 3 | perp basis decay 101 | substack -> linkedin | 0.81 | 0 | 0.30 | coherent | 0.59 |
+| 4 | funding rate arbitrage explained | youtube -> tiktok | 0.78 | 2 | 0.25 | coherent | 0.57 |
+| 5 | funding rate arbitrage explained | twitter -> tiktok | 0.82 | 2 | 0.35 | coherent | 0.54 |
+| 6 | funding rate arbitrage explained | substack -> linkedin | 0.71 | 1 | 0.30 | coherent | 0.50 |
+| 7 | perp basis decay 101 | substack -> reddit | 0.81 | 3 | 0.40 | coherent | 0.49 |
+| 8 | exchange counterparty risk | twitter -> tiktok | 0.68 | 0 | 0.35 | coherent | 0.46 |
+| 9 | btc spot etf flow analysis | substack -> linkedin | 0.74 | 8 | 0.30 | coherent | 0.45 |
+| 10 | perp basis decay 101 | youtube -> tiktok | 0.55 | 0 | 0.25 | coherent | 0.42 |
+| 11 | perp basis decay 101 | twitter -> tiktok | 0.60 | 0 | 0.35 | coherent | 0.41 |
+| 12 | exchange counterparty risk | reddit -> tiktok | 0.72 | 0 | 0.50 | coherent | 0.41 |
+| 13 | exchange counterparty risk | substack -> linkedin | 0.58 | 7 | 0.30 | coherent | 0.36 |
+| 14 | exchange counterparty risk | linkedin -> tiktok | 0.55 | 0 | 0.40 | coherent | 0.35 |
+| 15 | funding rate arbitrage explained | twitter -> linkedin | 0.82 | 1 | 0.15 | stretch | 0.69 |
+| 16 | btc spot etf flow analysis | twitter -> linkedin | 0.88 | 8 | 0.15 | stretch | 0.63 |
+| 17 | exchange counterparty risk | reddit -> substack | 0.72 | 4 | 0.25 | stretch | 0.51 |
+| 18 | funding rate arbitrage explained | reddit -> linkedin | 0.65 | 1 | 0.35 | stretch | 0.43 |
+| 19 | exchange counterparty risk | reddit -> linkedin | 0.72 | 7 | 0.35 | stretch | 0.42 |
+| 20 | 60 sec liquidation cascade | twitter -> reddit | 0.62 | 4 | 0.40 | coherent | 0.37 |
+
+_'Fit' = audience coherence: **coherent** (target wants it), **stretch** (adapt carefully), **mismatch** (filtered out). Lead with coherent gaps._
 
 _These opportunities are time-sensitive. Re-run after 2026-06-22._
 
 ## 2. Execution-ready deep dives
 
-### Deep dive 1: `60 sec liquidation cascade`
-
-**Move:** `tiktok` -> `linkedin`  (EV 0.70, difficulty 0.25)
-
-**Hook template:**
-
-> The structural story behind [event]: regulatory, institutional, and market-microstructure angles.
-
-**Structure:**
-1. Line 1: A specific number or claim (not 'in this post we'll...').
-2. Para 1: Restate the claim with 1 piece of context.
-3. Para 2: The mechanism / framework — keep it accessible to non-crypto readers.
-4. Para 3: Specific implication for the reader's business or portfolio.
-5. Para 4: A 1-sentence question that invites professional comments.
-
-**CTA:** End with a question targeting CFOs/risk managers, not retail traders.
-**Posting window:** Tue/Wed 09:00 + 17:00 UTC (US morning + EU close)
-**Length target:** 1000-1400 chars; long enough to expand, short enough to scan
-
-**Why this works:** '60 sec liquidation cascade' has proven demand on tiktok (engagement 0.92, sample-validated) but only 0 creators on linkedin. Format adaptation difficulty is 0.25 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
-
-### Deep dive 2: `funding rate arbitrage explained`
-
-**Move:** `twitter` -> `linkedin`  (EV 0.69, difficulty 0.15)
-
-**Hook template:**
-
-> The structural story behind [event]: regulatory, institutional, and market-microstructure angles.
-
-**Structure:**
-1. Line 1: A specific number or claim (not 'in this post we'll...').
-2. Para 1: Restate the claim with 1 piece of context.
-3. Para 2: The mechanism / framework — keep it accessible to non-crypto readers.
-4. Para 3: Specific implication for the reader's business or portfolio.
-5. Para 4: A 1-sentence question that invites professional comments.
-
-**CTA:** End with a question targeting CFOs/risk managers, not retail traders.
-**Posting window:** Tue/Wed 09:00 + 17:00 UTC (US morning + EU close)
-**Length target:** 1000-1400 chars; long enough to expand, short enough to scan
-
-**Why this works:** 'funding rate arbitrage explained' has proven demand on twitter (engagement 0.82, sample-validated) but only 1 creators on linkedin. Format adaptation difficulty is 0.15 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
-
-### Deep dive 3: `btc spot etf flow analysis`
+### Deep dive 1: `btc spot etf flow analysis`
 
 **Move:** `youtube` -> `tiktok`  (EV 0.64, difficulty 0.25)
 
@@ -106,6 +67,47 @@ _These opportunities are time-sensitive. Re-run after 2026-06-22._
 **Length target:** 30-60 seconds, vertical 9:16
 
 **Why this works:** 'btc spot etf flow analysis' has proven demand on youtube (engagement 0.85, sample-validated) but only 1 creators on tiktok. Format adaptation difficulty is 0.25 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
+
+### Deep dive 2: `btc spot etf flow analysis`
+
+**Move:** `twitter` -> `tiktok`  (EV 0.59, difficulty 0.35)
+
+**Hook template:**
+
+> Open with the moment of highest tension — chart click, alert sound, 'wait...'.
+
+**Structure:**
+1. 0-3s: The hook moment (chart click, alert, P&L reveal).
+2. 3-15s: State the claim verbally in 1 sentence + show the supporting visual.
+3. 15-45s: The proof point — one specific example, one number.
+4. 45-60s: The implication + the CTA.
+
+**CTA:** 'Follow for the part-2 breakdown' OR 'Comment your timeframe and I'll do a custom one'
+**Posting window:** Daily 18:00-21:00 local (whatever your primary audience timezone is)
+**Length target:** 30-60 seconds, vertical 9:16
+
+**Why this works:** 'btc spot etf flow analysis' has proven demand on twitter (engagement 0.88, sample-validated) but only 1 creators on tiktok. Format adaptation difficulty is 0.35 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
+
+### Deep dive 3: `perp basis decay 101`
+
+**Move:** `substack` -> `linkedin`  (EV 0.59, difficulty 0.30)
+
+**Hook template:**
+
+> The structural story behind [event]: regulatory, institutional, and market-microstructure angles.
+
+**Structure:**
+1. Line 1: A specific number or claim (not 'in this post we'll...').
+2. Para 1: Restate the claim with 1 piece of context.
+3. Para 2: The mechanism / framework — keep it accessible to non-crypto readers.
+4. Para 3: Specific implication for the reader's business or portfolio.
+5. Para 4: A 1-sentence question that invites professional comments.
+
+**CTA:** End with a question targeting CFOs/risk managers, not retail traders.
+**Posting window:** Tue/Wed 09:00 + 17:00 UTC (US morning + EU close)
+**Length target:** 1000-1400 chars; long enough to expand, short enough to scan
+
+**Why this works:** 'perp basis decay 101' has proven demand on substack (engagement 0.81, sample-validated) but only 0 creators on linkedin. Format adaptation difficulty is 0.30 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
 
 
 ## 3. Hook libraries — by platform
@@ -263,6 +265,50 @@ Score yourself: 1 point for every 'yes'. Below is the calibration:
 - Substack arbitrage rewards depth (1500+ words minimum). If you can't write that long, skip the Substack opportunities and double down on Twitter/Reddit ones.
 - Format adaptation difficulty is REAL effort, not RISK. A topic with low difficulty might still take 4-6 hours to produce well. Budget time accordingly.
 - This pack assumes you have an existing audience (>2k followers somewhere). If you're at zero, the arbitrage analysis matters less than just SHIPPING — fix the volume problem first.
+
+## 8. 30-day execution calendar
+
+_Start date: 2026-05-23 - 30 days, deterministic rotation._
+
+| Day | Date | Target | Source | Topic | Format | Hook | CTA | Effort (min) |
+|---|---|---|---|---|---|---|---|---|
+| 1 (Sat) | 2026-05-23 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 2 (Sun) | 2026-05-24 | substack | reddit | exchange counterparty risk | longform_text | Why I'm long/short [thesis] — and the specific things that would prove me wrong. | Subscribe CTA at the top AND bottom; share button mid-post (after the strongest claim). | 180 |
+| 2 (Sun) | 2026-05-24 | linkedin | substack | perp basis decay 101 | post | The structural story behind [event]: regulatory, institutional, and market-microstructure angles. | End with a question targeting CFOs/risk managers, not retail traders. | 30 |
+| 3 (Mon) | 2026-05-25 | youtube | youtube | btc spot etf flow analysis | long_video | Walk through the chart of [event] with one specific claim, then explain why everyone else got it wrong. | Pinned comment with the spreadsheet/sources; ask viewers to share their P&L in replies. | 240 |
+| 3 (Mon) | 2026-05-25 | twitter | youtube | funding rate arbitrage explained | thread | The [funding rate / OI / liquidations / basis] is screaming X. Here's why nobody is saying it: | Quote-RT the post that originally inspired the thread; credit the source platform. | 45 |
+| 4 (Tue) | 2026-05-26 | tiktok | twitter | exchange counterparty risk | short_video | Open with the moment of highest tension — chart click, alert sound, 'wait...'. | 'Follow for the part-2 breakdown' OR 'Comment your timeframe and I'll do a custom one' | 60 |
+| 4 (Tue) | 2026-05-26 | twitter | substack | funding rate arbitrage explained | thread | The [funding rate / OI / liquidations / basis] is screaming X. Here's why nobody is saying it: | Quote-RT the post that originally inspired the thread; credit the source platform. | 45 |
+| 5 (Wed) | 2026-05-27 | linkedin | substack | btc spot etf flow analysis | post | The structural story behind [event]: regulatory, institutional, and market-microstructure angles. | End with a question targeting CFOs/risk managers, not retail traders. | 30 |
+| 5 (Wed) | 2026-05-27 | reddit | substack | perp basis decay 101 | discussion | Genuine question: how are you all handling [specific edge case]? Here is what I've tried, here is what I'm stuck on. | Respond to every top-level comment within 12 hours — drives the algorithm. | 60 |
+| 6 (Thu) | 2026-05-28 | youtube | youtube | perp basis decay 101 | long_video | Walk through the chart of [event] with one specific claim, then explain why everyone else got it wrong. | Pinned comment with the spreadsheet/sources; ask viewers to share their P&L in replies. | 240 |
+| 6 (Thu) | 2026-05-28 | tiktok | substack | exchange counterparty risk | short_video | Open with the moment of highest tension — chart click, alert sound, 'wait...'. | 'Follow for the part-2 breakdown' OR 'Comment your timeframe and I'll do a custom one' | 60 |
+| 7 (Fri) | 2026-05-29 | twitter | twitter | 60 sec liquidation cascade | thread | The [funding rate / OI / liquidations / basis] is screaming X. Here's why nobody is saying it: | Quote-RT the post that originally inspired the thread; credit the source platform. | 45 |
+| 8 (Sat) | 2026-05-30 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 9 (Sun) | 2026-05-31 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 10 (Mon) | 2026-06-01 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 11 (Tue) | 2026-06-02 | tiktok | tiktok | [queue exhausted] | short_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 12 (Wed) | 2026-06-03 | linkedin | linkedin | [queue exhausted] | post | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 13 (Thu) | 2026-06-04 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 14 (Fri) | 2026-06-05 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 15 (Sat) | 2026-06-06 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 16 (Sun) | 2026-06-07 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 17 (Mon) | 2026-06-08 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 18 (Tue) | 2026-06-09 | tiktok | tiktok | [queue exhausted] | short_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 19 (Wed) | 2026-06-10 | linkedin | linkedin | [queue exhausted] | post | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 20 (Thu) | 2026-06-11 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 21 (Fri) | 2026-06-12 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 22 (Sat) | 2026-06-13 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 23 (Sun) | 2026-06-14 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 24 (Mon) | 2026-06-15 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 25 (Tue) | 2026-06-16 | tiktok | tiktok | [queue exhausted] | short_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 26 (Wed) | 2026-06-17 | linkedin | linkedin | [queue exhausted] | post | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 27 (Thu) | 2026-06-18 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 28 (Fri) | 2026-06-19 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 29 (Sat) | 2026-06-20 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 30 (Sun) | 2026-06-21 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+
+**Total production effort:** ~26 hours across 30 posting slots (1605 minutes total). Run a Saturday batch session to front-load the week and protect deep-work time.
 
 ---
 

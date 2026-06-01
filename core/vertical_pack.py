@@ -25,6 +25,7 @@ from .types import (
     PlatformSignal,
 )
 from .arbitrage_engine import find_opportunities
+from .audience_fit import audience_coherence, coherence_label, gap_quality
 from .content_calendar import (
     ContentCalendar,
     build_calendar,
@@ -115,6 +116,18 @@ def _deep_dive_for(
     )
 
 
+def _gap_rank_key(o: ArbitrageOpportunity) -> float:
+    """Pack-buyer ranking: EV x audience coherence (NO buildability).
+
+    Packs sort by coherence-adjusted value so audience-mismatched 'traps'
+    (mechanically-easy gaps the target audience won't value, e.g.
+    TikTok->LinkedIn) sink below coherent gaps. Buildability is deliberately
+    excluded — a pack buyer may legitimately want raw reach (TikTok), unlike
+    a self-miner building an owned audience.
+    """
+    return gap_quality(o.expected_value, o.source_platform, o.target_platform)
+
+
 def build_pack(
     niche_content: NicheContent,
     signals: Iterable[PlatformSignal],
@@ -125,20 +138,31 @@ def build_pack(
     validity_days: int = 30,
     include_calendar: bool = True,
     calendar_days: int = 30,
+    min_coherence: float = 0.3,
 ) -> VerticalPack:
     """Build a vertical pack for the given niche.
 
     Combines EVERGREEN curated content (`niche_content`) with CURRENT live
-    arbitrage opportunities derived from `signals`. When `include_calendar` is
-    True (default), also generates a 30-day posting calendar so the buyer gets
-    an execute-ready schedule, not just a list of opportunities.
+    arbitrage opportunities derived from `signals`. Opportunities are re-ranked
+    by audience-coherence-adjusted value and audience MISMATCH traps (coherence
+    below `min_coherence`) are dropped, so the pack never tells a buyer to put
+    degen content on LinkedIn. When `include_calendar` is True (default), also
+    generates a 30-day posting calendar in the same coherence-aware order.
     """
     if now is None:
         now = date.today()
 
-    opps = find_opportunities(
-        signals, niche=niche_content.niche, max_results=max_opportunities,
+    raw = find_opportunities(
+        signals, niche=niche_content.niche, max_results=max_opportunities * 2,
     )
+    # Drop audience-mismatch traps, then rank by coherence-adjusted value.
+    coherent = [
+        o for o in raw
+        if audience_coherence(o.source_platform, o.target_platform) >= min_coherence
+    ]
+    coherent.sort(key=_gap_rank_key, reverse=True)
+    opps = coherent[:max_opportunities]
+
     top_for_dive = opps[:num_deep_dives]
     deep_dives = tuple(_deep_dive_for(o, niche_content) for o in top_for_dive)
 
@@ -146,6 +170,7 @@ def build_pack(
     if include_calendar and opps:
         calendar = build_calendar(
             opps, niche_content, start_date=now, days=calendar_days,
+            rank_key=_gap_rank_key,
         )
 
     return VerticalPack(
@@ -169,15 +194,23 @@ def _section(title: str) -> str:
 
 def _render_opportunities_table(opps: tuple[ArbitrageOpportunity, ...]) -> str:
     lines = [
-        "| # | Topic | Source -> Target | Demand | Supply | Score | EV | Difficulty |",
+        "| # | Topic | Source -> Target | Demand | Supply | Difficulty | Fit | EV |",
         "|---|---|---|---|---|---|---|---|",
     ]
     for i, o in enumerate(opps, 1):
+        coh = audience_coherence(o.source_platform, o.target_platform)
+        fit = coherence_label(coh)
         lines.append(
             f"| {i} | {o.topic} | {o.source_platform} -> {o.target_platform} "
             f"| {o.demand_at_source:.2f} | {o.supply_at_target} "
-            f"| {o.score:.2f} | {o.expected_value:.2f} | {o.difficulty:.2f} |"
+            f"| {o.difficulty:.2f} | {fit} | {o.expected_value:.2f} |"
         )
+    lines.append("")
+    lines.append(
+        "_'Fit' = audience coherence: **coherent** (target wants it), "
+        "**stretch** (adapt carefully), **mismatch** (filtered out). "
+        "Lead with coherent gaps._"
+    )
     return "\n".join(lines)
 
 

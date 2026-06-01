@@ -14,32 +14,35 @@ _Where your prospective customers are reading but your competitors aren't writin
 5. **Hot / Dead / Emerging topic taxonomy** for your niche
 6. **20-question Edge Audit** to score your own differentiation
 7. **Honest failure modes** — when this pack will be wrong, and how to detect it
+8. **30-day execution calendar** — every day's slot, hook, and CTA pre-assigned
 
 
 ## 1. Top arbitrage opportunities (CURRENT)
 
-| # | Topic | Source -> Target | Demand | Supply | Score | EV | Difficulty |
+| # | Topic | Source -> Target | Demand | Supply | Difficulty | Fit | EV |
 |---|---|---|---|---|---|---|---|
-| 1 | pricing page conversion | twitter -> tiktok | 0.86 | 0 | 0.71 | 0.59 | 0.35 |
-| 2 | cold outbound to enterprise | twitter -> tiktok | 0.81 | 0 | 0.67 | 0.55 | 0.35 |
-| 3 | cold outbound to enterprise | linkedin -> tiktok | 0.85 | 0 | 0.68 | 0.54 | 0.40 |
-| 4 | free trial vs freemium | twitter -> tiktok | 0.78 | 0 | 0.64 | 0.53 | 0.35 |
-| 5 | free trial vs freemium | twitter -> substack | 0.78 | 5 | 0.60 | 0.51 | 0.30 |
-| 6 | cold outbound to enterprise | twitter -> substack | 0.81 | 7 | 0.59 | 0.50 | 0.30 |
-| 7 | pricing page conversion | linkedin -> tiktok | 0.78 | 0 | 0.62 | 0.50 | 0.40 |
-| 8 | cold outbound to enterprise | twitter -> reddit | 0.81 | 2 | 0.62 | 0.50 | 0.40 |
-| 9 | shipping in public weekly | twitter -> tiktok | 0.72 | 0 | 0.59 | 0.49 | 0.35 |
-| 10 | free trial vs freemium | linkedin -> tiktok | 0.74 | 0 | 0.59 | 0.47 | 0.40 |
-| 11 | pricing page conversion | twitter -> reddit | 0.86 | 8 | 0.58 | 0.46 | 0.40 |
-| 12 | shipping in public weekly | twitter -> reddit | 0.72 | 0 | 0.58 | 0.46 | 0.40 |
-| 13 | cold outbound to enterprise | linkedin -> reddit | 0.85 | 2 | 0.61 | 0.46 | 0.50 |
-| 14 | free trial vs freemium | twitter -> reddit | 0.78 | 6 | 0.55 | 0.44 | 0.40 |
-| 15 | cold outbound to enterprise | linkedin -> substack | 0.85 | 7 | 0.57 | 0.44 | 0.45 |
-| 16 | pricing page conversion | youtube -> tiktok | 0.55 | 0 | 0.48 | 0.42 | 0.25 |
-| 17 | free trial vs freemium | linkedin -> substack | 0.74 | 5 | 0.52 | 0.40 | 0.45 |
-| 18 | pricing page conversion | substack -> reddit | 0.72 | 8 | 0.48 | 0.39 | 0.40 |
-| 19 | shipping in public weekly | substack -> reddit | 0.60 | 0 | 0.48 | 0.38 | 0.40 |
-| 20 | free trial vs freemium | substack -> reddit | 0.68 | 6 | 0.48 | 0.38 | 0.40 |
+| 1 | pricing page conversion | twitter -> tiktok | 0.86 | 0 | 0.35 | coherent | 0.59 |
+| 2 | cold outbound to enterprise | twitter -> tiktok | 0.81 | 0 | 0.35 | coherent | 0.55 |
+| 3 | cold outbound to enterprise | linkedin -> tiktok | 0.85 | 0 | 0.40 | coherent | 0.54 |
+| 4 | free trial vs freemium | twitter -> tiktok | 0.78 | 0 | 0.35 | coherent | 0.53 |
+| 5 | pricing page conversion | linkedin -> tiktok | 0.78 | 0 | 0.40 | coherent | 0.50 |
+| 6 | shipping in public weekly | twitter -> tiktok | 0.72 | 0 | 0.35 | coherent | 0.49 |
+| 7 | free trial vs freemium | linkedin -> tiktok | 0.74 | 0 | 0.40 | coherent | 0.47 |
+| 8 | cold outbound to enterprise | linkedin -> reddit | 0.85 | 2 | 0.50 | coherent | 0.46 |
+| 9 | pricing page conversion | youtube -> tiktok | 0.55 | 0 | 0.25 | coherent | 0.42 |
+| 10 | cold outbound to enterprise | twitter -> reddit | 0.81 | 2 | 0.40 | coherent | 0.50 |
+| 11 | cold outbound to enterprise | linkedin -> substack | 0.85 | 7 | 0.45 | coherent | 0.44 |
+| 12 | pricing page conversion | substack -> reddit | 0.72 | 8 | 0.40 | coherent | 0.39 |
+| 13 | shipping in public weekly | substack -> reddit | 0.60 | 0 | 0.40 | coherent | 0.38 |
+| 14 | free trial vs freemium | substack -> reddit | 0.68 | 6 | 0.40 | coherent | 0.38 |
+| 15 | cold outbound to enterprise | substack -> reddit | 0.62 | 2 | 0.40 | coherent | 0.38 |
+| 16 | shipping in public weekly | linkedin -> tiktok | 0.58 | 0 | 0.40 | coherent | 0.37 |
+| 17 | pricing page conversion | twitter -> reddit | 0.86 | 8 | 0.40 | coherent | 0.46 |
+| 18 | shipping in public weekly | twitter -> reddit | 0.72 | 0 | 0.40 | coherent | 0.46 |
+| 19 | pricing page conversion | linkedin -> reddit | 0.78 | 8 | 0.50 | coherent | 0.37 |
+| 20 | free trial vs freemium | linkedin -> reddit | 0.74 | 6 | 0.50 | coherent | 0.37 |
+
+_'Fit' = audience coherence: **coherent** (target wants it), **stretch** (adapt carefully), **mismatch** (filtered out). Lead with coherent gaps._
 
 _These opportunities are time-sensitive. Re-run after 2026-06-22._
 
@@ -261,6 +264,49 @@ Score yourself: 1 point for every 'yes'. Below is the calibration:
 - Substack arbitrage in SaaS requires you to be objectively as good or better than Lenny / Tunguz / Poyar on the SAME topic — they cover everything already. Pick a sub-niche they DON'T (e.g. SOC2-as-growth, founder-mode-for-engineers) where you have real depth.
 - Reddit (r/SaaS, r/Entrepreneur) has near-zero trust for new accounts. Spend 4-6 weeks substantively commenting before posting. The arbitrage signal is real but requires audience-trust capital.
 - This pack assumes you have a product with real data to cite (cohorts, MRR, conversion). If you're pre-launch, the deep-dive opportunities won't work — your posts will have 'borrowed' numbers and the audience can tell. Build product first, then use this pack.
+
+## 8. 30-day execution calendar
+
+_Start date: 2026-05-23 - 30 days, deterministic rotation._
+
+| Day | Date | Target | Source | Topic | Format | Hook | CTA | Effort (min) |
+|---|---|---|---|---|---|---|---|---|
+| 1 (Sat) | 2026-05-23 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 2 (Sun) | 2026-05-24 | substack | linkedin | cold outbound to enterprise | longform_text | The [N]-step framework I use for [pricing / GTM / onboarding] decisions. Includes the spreadsheet template. | Subscribe CTA at top + bottom; share button after the strongest cohort chart. | 180 |
+| 2 (Sun) | 2026-05-24 | linkedin | twitter | pricing page conversion | post | The CRO/CMO post: 'We moved from [pricing model] to [new model]. 90-day result: $X ARR delta. Here's the playbook.' | Tag specific industry peers (operators, not influencers) by name for response; max 2. | 30 |
+| 3 (Mon) | 2026-05-25 | youtube | twitter | cold outbound to enterprise | long_video | Live-screenshare your pricing page experiment + the conversion numbers, before and after. | Pinned comment with the spreadsheet template; ask viewers to share their numbers in replies. | 240 |
+| 3 (Mon) | 2026-05-25 | twitter | twitter | free trial vs freemium | thread | Your pricing page A/B test result with both screenshots. One tweet. Save fodder. | Quote-RT the original source (Lenny survey, Tunguz post, internal data). Tag the author by handle. | 45 |
+| 4 (Tue) | 2026-05-26 | tiktok | twitter | shipping in public weekly | short_video | 0-3s: 'We doubled trial conversion by removing ONE checkbox.' Show the before/after screenshot in second 4. | 'Follow for the part-2 breakdown' OR 'Comment your ARR band and I'll send the closest case study' | 60 |
+| 4 (Tue) | 2026-05-26 | twitter | linkedin | cold outbound to enterprise | thread | Your pricing page A/B test result with both screenshots. One tweet. Save fodder. | Quote-RT the original source (Lenny survey, Tunguz post, internal data). Tag the author by handle. | 45 |
+| 5 (Wed) | 2026-05-27 | linkedin | substack | pricing page conversion | post | The CRO/CMO post: 'We moved from [pricing model] to [new model]. 90-day result: $X ARR delta. Here's the playbook.' | Tag specific industry peers (operators, not influencers) by name for response; max 2. | 30 |
+| 5 (Wed) | 2026-05-27 | reddit | substack | shipping in public weekly | discussion | Detailed write-up of [pricing experiment] including the hypothesis, the variants, the result, and what we'd do differently. | Respond to every top-level comment within 12 hours — algorithm + community trust. | 60 |
+| 6 (Thu) | 2026-05-28 | youtube | substack | free trial vs freemium | long_video | Live-screenshare your pricing page experiment + the conversion numbers, before and after. | Pinned comment with the spreadsheet template; ask viewers to share their numbers in replies. | 240 |
+| 7 (Fri) | 2026-05-29 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 8 (Sat) | 2026-05-30 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 9 (Sun) | 2026-05-31 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 10 (Mon) | 2026-06-01 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 11 (Tue) | 2026-06-02 | tiktok | tiktok | [queue exhausted] | short_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 12 (Wed) | 2026-06-03 | linkedin | linkedin | [queue exhausted] | post | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 13 (Thu) | 2026-06-04 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 14 (Fri) | 2026-06-05 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 15 (Sat) | 2026-06-06 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 16 (Sun) | 2026-06-07 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 17 (Mon) | 2026-06-08 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 18 (Tue) | 2026-06-09 | tiktok | tiktok | [queue exhausted] | short_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 19 (Wed) | 2026-06-10 | linkedin | linkedin | [queue exhausted] | post | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 20 (Thu) | 2026-06-11 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 21 (Fri) | 2026-06-12 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 22 (Sat) | 2026-06-13 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 23 (Sun) | 2026-06-14 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 24 (Mon) | 2026-06-15 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 25 (Tue) | 2026-06-16 | tiktok | tiktok | [queue exhausted] | short_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 26 (Wed) | 2026-06-17 | linkedin | linkedin | [queue exhausted] | post | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 27 (Thu) | 2026-06-18 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 28 (Fri) | 2026-06-19 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 29 (Sat) | 2026-06-20 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 30 (Sun) | 2026-06-21 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+
+**Total production effort:** ~25 hours across 29 posting slots (1530 minutes total). Run a Saturday batch session to front-load the week and protect deep-work time.
 
 ---
 

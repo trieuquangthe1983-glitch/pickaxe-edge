@@ -14,80 +14,41 @@ _Where the AI eng audience is asking but nobody's writing yet. For builders ship
 5. **Hot / Dead / Emerging topic taxonomy** for your niche
 6. **20-question Edge Audit** to score your own differentiation
 7. **Honest failure modes** — when this pack will be wrong, and how to detect it
+8. **30-day execution calendar** — every day's slot, hook, and CTA pre-assigned
 
 
 ## 1. Top arbitrage opportunities (CURRENT)
 
-| # | Topic | Source -> Target | Demand | Supply | Score | EV | Difficulty |
+| # | Topic | Source -> Target | Demand | Supply | Difficulty | Fit | EV |
 |---|---|---|---|---|---|---|---|
-| 1 | rag vs long context tradeoffs | twitter -> linkedin | 0.80 | 6 | 0.65 | 0.60 | 0.15 |
-| 2 | eval-driven agent dev | twitter -> linkedin | 0.79 | 7 | 0.63 | 0.58 | 0.15 |
-| 3 | rag vs long context tradeoffs | youtube -> tiktok | 0.74 | 0 | 0.65 | 0.57 | 0.25 |
-| 4 | prompt cache cost optimization | twitter -> tiktok | 0.83 | 0 | 0.68 | 0.56 | 0.35 |
-| 5 | rag vs long context tradeoffs | twitter -> tiktok | 0.80 | 0 | 0.66 | 0.54 | 0.35 |
-| 6 | eval-driven agent dev | twitter -> tiktok | 0.79 | 0 | 0.65 | 0.54 | 0.35 |
-| 7 | eval-driven agent dev | substack -> linkedin | 0.82 | 7 | 0.60 | 0.51 | 0.30 |
-| 8 | rag vs long context tradeoffs | twitter -> substack | 0.80 | 8 | 0.57 | 0.49 | 0.30 |
-| 9 | rag vs long context tradeoffs | youtube -> linkedin | 0.74 | 6 | 0.55 | 0.47 | 0.30 |
-| 10 | prompt cache cost optimization | youtube -> tiktok | 0.60 | 0 | 0.53 | 0.46 | 0.25 |
-| 11 | rag vs long context tradeoffs | substack -> linkedin | 0.71 | 6 | 0.53 | 0.45 | 0.30 |
-| 12 | eval-driven agent dev | youtube -> tiktok | 0.55 | 0 | 0.48 | 0.42 | 0.25 |
-| 13 | rag vs long context tradeoffs | reddit -> substack | 0.62 | 8 | 0.46 | 0.40 | 0.25 |
-| 14 | rag vs long context tradeoffs | youtube -> substack | 0.74 | 8 | 0.48 | 0.37 | 0.45 |
-| 15 | rag vs long context tradeoffs | reddit -> linkedin | 0.62 | 6 | 0.45 | 0.37 | 0.35 |
-| 16 | eval-driven agent dev | substack -> youtube | 0.82 | 6 | 0.51 | 0.35 | 0.60 |
-| 17 | prompt cache cost optimization | reddit -> tiktok | 0.62 | 0 | 0.47 | 0.35 | 0.50 |
-| 18 | rag vs long context tradeoffs | reddit -> tiktok | 0.62 | 0 | 0.47 | 0.35 | 0.50 |
-| 19 | eval-driven agent dev | substack -> tiktok | 0.82 | 0 | 0.53 | 0.35 | 0.70 |
-| 20 | eval-driven agent dev | youtube -> linkedin | 0.55 | 7 | 0.40 | 0.34 | 0.30 |
+| 1 | rag vs long context tradeoffs | youtube -> tiktok | 0.74 | 0 | 0.25 | coherent | 0.57 |
+| 2 | prompt cache cost optimization | twitter -> tiktok | 0.83 | 0 | 0.35 | coherent | 0.56 |
+| 3 | rag vs long context tradeoffs | twitter -> tiktok | 0.80 | 0 | 0.35 | coherent | 0.54 |
+| 4 | eval-driven agent dev | twitter -> tiktok | 0.79 | 0 | 0.35 | coherent | 0.54 |
+| 5 | eval-driven agent dev | substack -> linkedin | 0.82 | 7 | 0.30 | coherent | 0.51 |
+| 6 | prompt cache cost optimization | youtube -> tiktok | 0.60 | 0 | 0.25 | coherent | 0.46 |
+| 7 | rag vs long context tradeoffs | substack -> linkedin | 0.71 | 6 | 0.30 | coherent | 0.45 |
+| 8 | eval-driven agent dev | youtube -> tiktok | 0.55 | 0 | 0.25 | coherent | 0.42 |
+| 9 | eval-driven agent dev | substack -> youtube | 0.82 | 6 | 0.60 | coherent | 0.35 |
+| 10 | prompt cache cost optimization | reddit -> tiktok | 0.62 | 0 | 0.50 | coherent | 0.35 |
+| 11 | rag vs long context tradeoffs | reddit -> tiktok | 0.62 | 0 | 0.50 | coherent | 0.35 |
+| 12 | eval-driven agent dev | substack -> tiktok | 0.82 | 0 | 0.70 | coherent | 0.35 |
+| 13 | prompt cache cost optimization | substack -> tiktok | 0.78 | 0 | 0.70 | coherent | 0.33 |
+| 14 | eval-driven agent dev | reddit -> tiktok | 0.58 | 0 | 0.50 | coherent | 0.33 |
+| 15 | prompt cache cost optimization | substack -> youtube | 0.78 | 8 | 0.60 | coherent | 0.32 |
+| 16 | prompt cache cost optimization | twitter -> youtube | 0.83 | 8 | 0.65 | coherent | 0.32 |
+| 17 | eval-driven agent dev | twitter -> youtube | 0.79 | 6 | 0.65 | coherent | 0.32 |
+| 18 | rag vs long context tradeoffs | twitter -> linkedin | 0.80 | 6 | 0.15 | stretch | 0.60 |
+| 19 | rag vs long context tradeoffs | substack -> tiktok | 0.71 | 0 | 0.70 | coherent | 0.30 |
+| 20 | eval-driven agent dev | twitter -> linkedin | 0.79 | 7 | 0.15 | stretch | 0.58 |
+
+_'Fit' = audience coherence: **coherent** (target wants it), **stretch** (adapt carefully), **mismatch** (filtered out). Lead with coherent gaps._
 
 _These opportunities are time-sensitive. Re-run after 2026-06-22._
 
 ## 2. Execution-ready deep dives
 
 ### Deep dive 1: `rag vs long context tradeoffs`
-
-**Move:** `twitter` -> `linkedin`  (EV 0.60, difficulty 0.15)
-
-**Hook template:**
-
-> The CTO post: 'Our team migrated from [X] to [Y]. Here's the architecture diff and the 6-week timeline. (Plus the parts that broke.)'
-
-**Structure:**
-1. Line 1: A specific cost / latency / quality number from your team's experience.
-2. Para 1: Restate with the business context (team size, scale, deadline).
-3. Para 2: The decision framework — readable to non-technical execs.
-4. Para 3: The specific implication for the reader's roadmap or budget.
-5. Para 4: A 1-sentence question targeting CTOs / Heads of Engineering.
-
-**CTA:** Tag specific industry peers (not influencers) by name for response, max 2.
-**Posting window:** Tue/Wed 09:00 + 17:00 UTC (US morning + EU close)
-**Length target:** 1000-1500 chars; one architecture diagram if relevant
-
-**Why this works:** 'rag vs long context tradeoffs' has proven demand on twitter (engagement 0.80, sample-validated) but only 6 creators on linkedin. Format adaptation difficulty is 0.15 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
-
-### Deep dive 2: `eval-driven agent dev`
-
-**Move:** `twitter` -> `linkedin`  (EV 0.58, difficulty 0.15)
-
-**Hook template:**
-
-> The CTO post: 'Our team migrated from [X] to [Y]. Here's the architecture diff and the 6-week timeline. (Plus the parts that broke.)'
-
-**Structure:**
-1. Line 1: A specific cost / latency / quality number from your team's experience.
-2. Para 1: Restate with the business context (team size, scale, deadline).
-3. Para 2: The decision framework — readable to non-technical execs.
-4. Para 3: The specific implication for the reader's roadmap or budget.
-5. Para 4: A 1-sentence question targeting CTOs / Heads of Engineering.
-
-**CTA:** Tag specific industry peers (not influencers) by name for response, max 2.
-**Posting window:** Tue/Wed 09:00 + 17:00 UTC (US morning + EU close)
-**Length target:** 1000-1500 chars; one architecture diagram if relevant
-
-**Why this works:** 'eval-driven agent dev' has proven demand on twitter (engagement 0.79, sample-validated) but only 7 creators on linkedin. Format adaptation difficulty is 0.15 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
-
-### Deep dive 3: `rag vs long context tradeoffs`
 
 **Move:** `youtube` -> `tiktok`  (EV 0.57, difficulty 0.25)
 
@@ -106,6 +67,46 @@ _These opportunities are time-sensitive. Re-run after 2026-06-22._
 **Length target:** 30-60 seconds, vertical 9:16, screen-record dominant
 
 **Why this works:** 'rag vs long context tradeoffs' has proven demand on youtube (engagement 0.74, sample-validated) but only 0 creators on tiktok. Format adaptation difficulty is 0.25 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
+
+### Deep dive 2: `prompt cache cost optimization`
+
+**Move:** `twitter` -> `tiktok`  (EV 0.56, difficulty 0.35)
+
+**Hook template:**
+
+> 0-3s: show the prompt-cache hit rate going from 12% to 89%. 4-60s: explain the one config change.
+
+**Structure:**
+1. 0-3s: The screen-record moment of surprise (cache hit jump, agent doing something).
+2. 3-15s: State the claim verbally + show the supporting screenshot.
+3. 15-45s: The proof point — one specific number, one specific config change.
+4. 45-60s: The implication + CTA ('follow for the part-2 breakdown' or 'comment your use case').
+
+**CTA:** 'Follow for the part-2 breakdown' OR 'Comment your stack and I'll respond with the closest match'
+**Posting window:** Daily 17:00-20:00 local (whatever your primary audience timezone is)
+**Length target:** 30-60 seconds, vertical 9:16, screen-record dominant
+
+**Why this works:** 'prompt cache cost optimization' has proven demand on twitter (engagement 0.83, sample-validated) but only 0 creators on tiktok. Format adaptation difficulty is 0.35 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
+
+### Deep dive 3: `rag vs long context tradeoffs`
+
+**Move:** `twitter` -> `tiktok`  (EV 0.54, difficulty 0.35)
+
+**Hook template:**
+
+> 0-3s: show the prompt-cache hit rate going from 12% to 89%. 4-60s: explain the one config change.
+
+**Structure:**
+1. 0-3s: The screen-record moment of surprise (cache hit jump, agent doing something).
+2. 3-15s: State the claim verbally + show the supporting screenshot.
+3. 15-45s: The proof point — one specific number, one specific config change.
+4. 45-60s: The implication + CTA ('follow for the part-2 breakdown' or 'comment your use case').
+
+**CTA:** 'Follow for the part-2 breakdown' OR 'Comment your stack and I'll respond with the closest match'
+**Posting window:** Daily 17:00-20:00 local (whatever your primary audience timezone is)
+**Length target:** 30-60 seconds, vertical 9:16, screen-record dominant
+
+**Why this works:** 'rag vs long context tradeoffs' has proven demand on twitter (engagement 0.80, sample-validated) but only 0 creators on tiktok. Format adaptation difficulty is 0.35 — the gap is about EFFORT, not RISK. Buyers of this pack who execute within 30 days capture the arbitrage before it closes.
 
 
 ## 3. Hook libraries — by platform
@@ -263,6 +264,48 @@ Score yourself: 1 point for every 'yes'. Below is the calibration:
 - Twitter arbitrage closes fastest in AI eng — the audience is concentrated and signals propagate in hours, not weeks. Execute Twitter opportunities within 7 days or skip them.
 - Reddit (r/LocalLLaMA, r/MachineLearning) requires a substantive comment history before posting works. If your account has fewer than 50 quality comments in the niche, build that first (4-6 weeks).
 - This pack assumes your benchmarks are honest. Posting fake or cherry-picked benchmark numbers will be caught within 48 hours by the AI engineering audience and permanently damages your account. Don't.
+
+## 8. 30-day execution calendar
+
+_Start date: 2026-05-23 - 30 days, deterministic rotation._
+
+| Day | Date | Target | Source | Topic | Format | Hook | CTA | Effort (min) |
+|---|---|---|---|---|---|---|---|---|
+| 1 (Sat) | 2026-05-23 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 2 (Sun) | 2026-05-24 | substack | youtube | rag vs long context tradeoffs | longform_text | 'The eval I wish I'd run before shipping [project]'. With the prompt files, the data, and the methodology. | Subscribe CTA at top + bottom; share button after the strongest benchmark; repo link at the end. | 180 |
+| 2 (Sun) | 2026-05-24 | linkedin | substack | eval-driven agent dev | post | The CTO post: 'Our team migrated from [X] to [Y]. Here's the architecture diff and the 6-week timeline. (Plus the parts that broke.)' | Tag specific industry peers (not influencers) by name for response, max 2. | 30 |
+| 3 (Mon) | 2026-05-25 | youtube | substack | eval-driven agent dev | long_video | Live-code an [agent / eval harness / RAG pipeline] in 20 minutes — narrate the trade-offs as they come up. | Pinned comment with the repo / config / prompt files; ask viewers to share their hit-rate in replies. | 240 |
+| 3 (Mon) | 2026-05-25 | twitter | twitter | prompt cache cost optimization | thread | Show your prompt-cache hit rate before and after the change. Two screenshots, one tweet, no commentary needed. | Quote-RT the original source (a paper, a blog post, a thread). Tag the author by handle. | 45 |
+| 4 (Tue) | 2026-05-26 | tiktok | twitter | eval-driven agent dev | short_video | 0-3s: show the prompt-cache hit rate going from 12% to 89%. 4-60s: explain the one config change. | 'Follow for the part-2 breakdown' OR 'Comment your stack and I'll respond with the closest match' | 60 |
+| 4 (Tue) | 2026-05-26 | twitter | substack | rag vs long context tradeoffs | thread | Show your prompt-cache hit rate before and after the change. Two screenshots, one tweet, no commentary needed. | Quote-RT the original source (a paper, a blog post, a thread). Tag the author by handle. | 45 |
+| 5 (Wed) | 2026-05-27 | linkedin | substack | prompt cache cost optimization | post | The CTO post: 'Our team migrated from [X] to [Y]. Here's the architecture diff and the 6-week timeline. (Plus the parts that broke.)' | Tag specific industry peers (not influencers) by name for response, max 2. | 30 |
+| 6 (Thu) | 2026-05-28 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 7 (Fri) | 2026-05-29 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 8 (Sat) | 2026-05-30 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 9 (Sun) | 2026-05-31 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 10 (Mon) | 2026-06-01 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 11 (Tue) | 2026-06-02 | tiktok | tiktok | [queue exhausted] | short_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 12 (Wed) | 2026-06-03 | linkedin | linkedin | [queue exhausted] | post | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 13 (Thu) | 2026-06-04 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 14 (Fri) | 2026-06-05 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 15 (Sat) | 2026-06-06 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 16 (Sun) | 2026-06-07 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 17 (Mon) | 2026-06-08 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 18 (Tue) | 2026-06-09 | tiktok | tiktok | [queue exhausted] | short_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 19 (Wed) | 2026-06-10 | linkedin | linkedin | [queue exhausted] | post | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 20 (Thu) | 2026-06-11 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 21 (Fri) | 2026-06-12 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 22 (Sat) | 2026-06-13 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 23 (Sun) | 2026-06-14 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 24 (Mon) | 2026-06-15 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 25 (Tue) | 2026-06-16 | tiktok | tiktok | [queue exhausted] | short_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 26 (Wed) | 2026-06-17 | linkedin | linkedin | [queue exhausted] | post | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 27 (Thu) | 2026-06-18 | youtube | youtube | [queue exhausted] | long_video | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 28 (Fri) | 2026-06-19 | twitter | twitter | [queue exhausted] | thread | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+| 29 (Sat) | 2026-06-20 | reddit | reddit | [rest / plan] | discussion | No post today. Review the week's data; queue next week's drafts. | - | 30 |
+| 30 (Sun) | 2026-06-21 | substack | substack | [queue exhausted] | longform_text | Pack opportunities for this slot are spent. Review last week's performance, double down on best-performing topic, OR purchase the $49 refresh for a fresh 30-day window. | - | 30 |
+
+**Total production effort:** ~21 hours across 28 posting slots (1260 minutes total). Run a Saturday batch session to front-load the week and protect deep-work time.
 
 ---
 

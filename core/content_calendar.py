@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import TYPE_CHECKING, Iterable
+from typing import TYPE_CHECKING, Callable, Iterable
 
 from .types import NATIVE_FORMAT, ArbitrageOpportunity, Format, Platform
 
@@ -120,22 +120,23 @@ def build_calendar(
     start_date: date | None = None,
     days: int = 30,
     daily_focus: dict[str, tuple[Platform, ...]] | None = None,
+    rank_key: Callable[[ArbitrageOpportunity], float] | None = None,
 ) -> ContentCalendar:
     """Build a deterministic posting calendar from arbitrage opportunities.
 
-    `opportunities` is consumed in EV-descending order. Saturday is a rest day
-    (no entry generated). Sunday is reserved for longform.
+    `opportunities` is consumed in descending order of `rank_key` (defaults to
+    expected_value). Pass a coherence-aware key (e.g. gap_quality) to schedule
+    audience-coherent opportunities first. Saturday is a rest day (no entry
+    generated). Sunday is reserved for longform.
     """
     if start_date is None:
         start_date = date.today()
     if daily_focus is None:
         daily_focus = _DEFAULT_DAILY_FOCUS
+    if rank_key is None:
+        rank_key = lambda o: o.expected_value  # noqa: E731
 
-    sorted_opps = sorted(
-        opportunities,
-        key=lambda o: o.expected_value,
-        reverse=True,
-    )
+    sorted_opps = sorted(opportunities, key=rank_key, reverse=True)
 
     # Index by target_platform for fast lookup.
     by_target: dict[Platform, list[ArbitrageOpportunity]] = {}
