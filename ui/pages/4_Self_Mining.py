@@ -53,15 +53,34 @@ with st.sidebar:
     st.header("Campaign")
     niche = st.selectbox("Niche", list(PACKS.keys()))
     start = st.date_input("Start date", value=date.today())
+
+    with st.expander("Gap selection thresholds", expanded=False):
+        min_demand = st.slider("Min demand at source", 0.0, 1.0, 0.6, 0.05,
+                               help="Reject marginal signals below this engagement.")
+        max_difficulty = st.slider("Max format difficulty", 0.0, 1.0, 0.55, 0.05,
+                                   help="Reject gaps that are too hard to reformat alone.")
+        min_audience_fit = st.slider("Min audience coherence", 0.0, 1.0, 0.45, 0.05,
+                                     help="Reject up-register mismatches (e.g. TikTok->LinkedIn) "
+                                          "where the target audience won't value the content.")
+        upshift_penalty = st.slider("Up-register penalty", 0.5, 4.0, 2.0, 0.5,
+                                    help="How hard to punish moving shallow content to a "
+                                         "more sophisticated audience.")
+
     if st.button("Build / load campaign", type="primary"):
         st.session_state.pop("campaign", None)
 
-# Build campaign (cached in session)
-if "campaign" not in st.session_state or st.session_state.get("campaign_niche") != niche:
+# Build campaign (cached in session, keyed on niche + thresholds)
+_key = (niche, start, min_demand, max_difficulty, min_audience_fit, upshift_penalty)
+if "campaign" not in st.session_state or st.session_state.get("campaign_key") != _key:
     opps = find_opportunities(get_signals(niche), niche=niche, max_results=30)
-    camp = build_campaign(PACKS[niche], opps, today=start)
+    camp = build_campaign(
+        PACKS[niche], opps, today=start,
+        min_demand=min_demand, max_difficulty=max_difficulty,
+        min_audience_fit=min_audience_fit, upshift_penalty=upshift_penalty,
+    )
     st.session_state["campaign"] = camp
     st.session_state["campaign_niche"] = niche
+    st.session_state["campaign_key"] = _key
 
 campaign = st.session_state.get("campaign")
 if campaign is None:

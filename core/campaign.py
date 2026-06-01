@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING, Iterable
 
 from .types import ArbitrageOpportunity, Platform
 from .content_calendar import ContentCalendar, build_calendar
+from .audience_fit import audience_coherence, dig_quality
 
 if TYPE_CHECKING:
     from .vertical_pack import NicheContent
@@ -174,22 +175,40 @@ def select_primary_gap(
     *,
     min_demand: float = 0.6,
     max_difficulty: float = 0.55,
+    min_audience_fit: float = 0.45,
+    upshift_penalty: float = 2.0,
 ) -> ArbitrageOpportunity | None:
-    """Pick the gap to actually dig: high proven demand, executable difficulty.
+    """Pick the gap to actually dig: high demand, executable, AUDIENCE-COHERENT.
 
-    We do NOT just take the top-EV opportunity. The contrarian filter:
-    a gap is only worth committing 90 days to if demand is genuinely high
-    (not a marginal signal) AND the format shift is realistically executable
-    by one person. A high-EV-but-brutal-difficulty gap is a trap, not a mine.
+    Three filters, deliberately not just top-EV:
+    1. demand >= min_demand          — not a marginal signal.
+    2. difficulty <= max_difficulty  — mechanically executable by one person.
+    3. audience_fit >= min_audience_fit — the target audience will actually
+       VALUE it. This rejects the classic trap: a mechanically-easy gap (e.g.
+       TikTok->LinkedIn reformatting) where the target audience does not want
+       the content at all. The gap is empty because it does not fit, not
+       because it is alpha.
+
+    Ranking is by gap_quality = EV x audience_coherence, so a slightly lower-EV
+    but coherent gap beats a high-EV mismatch.
     """
     candidates = [
         o for o in opportunities
-        if o.demand_at_source >= min_demand and o.difficulty <= max_difficulty
+        if o.demand_at_source >= min_demand
+        and o.difficulty <= max_difficulty
+        and audience_coherence(
+            o.source_platform, o.target_platform, upshift_penalty=upshift_penalty,
+        ) >= min_audience_fit
     ]
     if not candidates:
         return None
-    # Among executable, high-demand gaps, take the highest expected value.
-    candidates.sort(key=lambda o: o.expected_value, reverse=True)
+    candidates.sort(
+        key=lambda o: dig_quality(
+            o.expected_value, o.source_platform, o.target_platform,
+            upshift_penalty=upshift_penalty,
+        ),
+        reverse=True,
+    )
     return candidates[0]
 
 
@@ -203,10 +222,13 @@ def build_campaign(
     goal_posts: int = 60,
     min_demand: float = 0.6,
     max_difficulty: float = 0.55,
+    min_audience_fit: float = 0.45,
+    upshift_penalty: float = 2.0,
 ) -> Campaign | None:
     """Build a self-mining campaign for a niche.
 
-    Returns None if no executable, high-demand gap exists (don't dig a trap).
+    Returns None if no executable, high-demand, audience-coherent gap exists
+    (don't dig a trap).
     """
     if today is None:
         today = date.today()
@@ -214,21 +236,28 @@ def build_campaign(
     opps = list(opportunities)
     primary = select_primary_gap(
         opps, min_demand=min_demand, max_difficulty=max_difficulty,
+        min_audience_fit=min_audience_fit, upshift_penalty=upshift_penalty,
     )
     if primary is None:
         return None
 
-    # Expansion gaps: next-best executable gaps on DIFFERENT target platforms,
-    # so expansion genuinely diversifies distribution rather than crowding one
-    # platform.
+    # Expansion gaps: next-best executable, audience-coherent gaps on DIFFERENT
+    # target platforms, so expansion genuinely diversifies distribution.
     expansion: list[ArbitrageOpportunity] = []
     seen_targets: set[Platform] = {primary.target_platform}
     pool = sorted(
         (o for o in opps
          if o is not primary
          and o.demand_at_source >= min_demand
-         and o.difficulty <= max_difficulty),
-        key=lambda o: o.expected_value, reverse=True,
+         and o.difficulty <= max_difficulty
+         and audience_coherence(
+             o.source_platform, o.target_platform, upshift_penalty=upshift_penalty,
+         ) >= min_audience_fit),
+        key=lambda o: dig_quality(
+            o.expected_value, o.source_platform, o.target_platform,
+            upshift_penalty=upshift_penalty,
+        ),
+        reverse=True,
     )
     for o in pool:
         if o.target_platform in seen_targets:

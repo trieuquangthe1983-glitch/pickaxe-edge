@@ -14,3 +14,11 @@ dist/
 
 # Secrets — NEVER commit these
 .streamlit/secrets.toml
+*.cmd                    # automation wrappers contain API keys
+run_weekly_review.cmd
+run_daily_dig.cmd
+
+# Self-mining local artifacts
+publish_queue.txt
+*.db
+.pickaxe-edge/
