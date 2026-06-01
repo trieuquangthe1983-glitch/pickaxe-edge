@@ -25,6 +25,11 @@ from .types import (
     PlatformSignal,
 )
 from .arbitrage_engine import find_opportunities
+from .content_calendar import (
+    ContentCalendar,
+    build_calendar,
+    render_calendar_markdown,
+)
 
 
 @dataclass(frozen=True)
@@ -66,6 +71,7 @@ class VerticalPack:
     arbitrage_opportunities: tuple[ArbitrageOpportunity, ...]
     deep_dives: tuple[DeepDive, ...]
     niche_content: NicheContent
+    calendar: ContentCalendar | None = None
 
 
 def _deep_dive_for(
@@ -117,11 +123,15 @@ def build_pack(
     max_opportunities: int = 20,
     num_deep_dives: int = 3,
     validity_days: int = 30,
+    include_calendar: bool = True,
+    calendar_days: int = 30,
 ) -> VerticalPack:
     """Build a vertical pack for the given niche.
 
     Combines EVERGREEN curated content (`niche_content`) with CURRENT live
-    arbitrage opportunities derived from `signals`.
+    arbitrage opportunities derived from `signals`. When `include_calendar` is
+    True (default), also generates a 30-day posting calendar so the buyer gets
+    an execute-ready schedule, not just a list of opportunities.
     """
     if now is None:
         now = date.today()
@@ -132,6 +142,12 @@ def build_pack(
     top_for_dive = opps[:num_deep_dives]
     deep_dives = tuple(_deep_dive_for(o, niche_content) for o in top_for_dive)
 
+    calendar = None
+    if include_calendar and opps:
+        calendar = build_calendar(
+            opps, niche_content, start_date=now, days=calendar_days,
+        )
+
     return VerticalPack(
         niche=niche_content.niche,
         title=niche_content.title,
@@ -141,6 +157,7 @@ def build_pack(
         arbitrage_opportunities=tuple(opps),
         deep_dives=deep_dives,
         niche_content=niche_content,
+        calendar=calendar,
     )
 
 
@@ -279,6 +296,7 @@ def render_pack_markdown(pack: VerticalPack) -> str:
         "5. **Hot / Dead / Emerging topic taxonomy** for your niche",
         "6. **20-question Edge Audit** to score your own differentiation",
         "7. **Honest failure modes** — when this pack will be wrong, and how to detect it",
+        "8. **30-day execution calendar** — every day's slot, hook, and CTA pre-assigned",
         "",
         _section("1. Top arbitrage opportunities (CURRENT)"),
         _render_opportunities_table(pack.arbitrage_opportunities),
@@ -302,6 +320,13 @@ def render_pack_markdown(pack: VerticalPack) -> str:
     ]
     for fm in pack.niche_content.failure_modes:
         parts.append(f"- {fm}")
+
+    if pack.calendar is not None:
+        parts += [
+            _section("8. 30-day execution calendar"),
+            render_calendar_markdown(pack.calendar),
+        ]
+
     parts += [
         "",
         "---",

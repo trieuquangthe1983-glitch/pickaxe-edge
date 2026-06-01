@@ -24,13 +24,19 @@ from core.vertical_pack import build_pack, render_pack_markdown
 from data.ai_engineering_pack import AI_ENGINEERING_CONTENT
 from data.crypto_trading_pack import CRYPTO_TRADING_CONTENT
 from data.indie_saas_pack import INDIE_SAAS_CONTENT
+from data.longevity_pack import LONGEVITY_CONTENT
+from data.personal_finance_pack import PERSONAL_FINANCE_CONTENT
+from data.home_automation_pack import HOME_AUTOMATION_CONTENT
 from data.sources import get_signals
 
 
 PACKS = {
-    "crypto_trading": CRYPTO_TRADING_CONTENT,
-    "ai_engineering": AI_ENGINEERING_CONTENT,
-    "indie_saas":     INDIE_SAAS_CONTENT,
+    "crypto_trading":   CRYPTO_TRADING_CONTENT,
+    "ai_engineering":   AI_ENGINEERING_CONTENT,
+    "indie_saas":       INDIE_SAAS_CONTENT,
+    "longevity":        LONGEVITY_CONTENT,
+    "personal_finance": PERSONAL_FINANCE_CONTENT,
+    "home_automation":  HOME_AUTOMATION_CONTENT,
 }
 
 

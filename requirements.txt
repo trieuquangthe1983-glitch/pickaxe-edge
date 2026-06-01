@@ -3,3 +3,4 @@
 # Local dev / test deps: see requirements-dev.txt
 streamlit>=1.35,<2.0
 pandas>=2.0,<3.0
+fpdf2>=2.7,<3.0

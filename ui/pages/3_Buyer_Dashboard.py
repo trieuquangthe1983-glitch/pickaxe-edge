@@ -28,24 +28,34 @@ if str(ROOT) not in sys.path:
 import streamlit as st
 
 from core.refresh_token import TokenPayload, verify_token
+from core.trend_store import list_entitlements_for_email, upsert_entitlement
 from core.vertical_pack import build_pack, render_pack_markdown
 from data.ai_engineering_pack import AI_ENGINEERING_CONTENT
 from data.crypto_trading_pack import CRYPTO_TRADING_CONTENT
 from data.indie_saas_pack import INDIE_SAAS_CONTENT
+from data.longevity_pack import LONGEVITY_CONTENT
+from data.personal_finance_pack import PERSONAL_FINANCE_CONTENT
+from data.home_automation_pack import HOME_AUTOMATION_CONTENT
 from data.sources import get_signals
 
 
 PACKS = {
-    "crypto_trading": CRYPTO_TRADING_CONTENT,
-    "ai_engineering": AI_ENGINEERING_CONTENT,
-    "indie_saas":     INDIE_SAAS_CONTENT,
+    "crypto_trading":   CRYPTO_TRADING_CONTENT,
+    "ai_engineering":   AI_ENGINEERING_CONTENT,
+    "indie_saas":       INDIE_SAAS_CONTENT,
+    "longevity":        LONGEVITY_CONTENT,
+    "personal_finance": PERSONAL_FINANCE_CONTENT,
+    "home_automation":  HOME_AUTOMATION_CONTENT,
 }
 
 # Gumroad URLs. Update these once you have your real product permalinks.
 GUMROAD_BUY_LINKS = {
-    "crypto_trading": "https://gumroad.com/l/pickaxe-crypto",
-    "ai_engineering": "https://gumroad.com/l/pickaxe-ai-eng",
-    "indie_saas":     "https://gumroad.com/l/pickaxe-saas",
+    "crypto_trading":   "https://gumroad.com/l/pickaxe-crypto",
+    "ai_engineering":   "https://gumroad.com/l/pickaxe-ai-eng",
+    "indie_saas":       "https://gumroad.com/l/pickaxe-saas",
+    "longevity":        "https://gumroad.com/l/pickaxe-longevity",
+    "personal_finance": "https://gumroad.com/l/pickaxe-finance",
+    "home_automation":  "https://gumroad.com/l/pickaxe-home-auto",
 }
 GUMROAD_REFRESH_LINK = "https://gumroad.com/l/pickaxe-refresh"
 
@@ -113,6 +123,33 @@ token_text = st.text_area(
 
 if not token_text.strip():
     st.info("Paste at least one token above to see your dashboard.")
+
+    # Returning-buyer shortcut: enter your email to see entitlements you've
+    # previously verified on this server (no token re-paste needed for read-only
+    # view). Re-paste tokens to regenerate fresh packs.
+    st.markdown("---")
+    st.subheader("Returning buyer? Look up your entitlements by email")
+    lookup_email = st.text_input(
+        "Email used at purchase",
+        help="If you previously checked 'Remember my entitlements' here, "
+             "we'll show you what we have on file (read-only).",
+    )
+    if lookup_email:
+        rows = list_entitlements_for_email(lookup_email.strip().lower())
+        if rows:
+            st.success(f"Found {len(rows)} entitlement(s) on file.")
+            now_ts = int(datetime.now(timezone.utc).timestamp())
+            for r in rows:
+                niche_label = PACKS[r.niche].title if r.niche in PACKS else r.niche
+                remaining = _human_remaining(r.expires_at - now_ts)
+                st.write(f"- **{niche_label}** ({r.niche}) - {remaining} remaining")
+            st.caption(
+                "To regenerate a fresh pack, paste your token above. "
+                "We never store the token itself, only a hash."
+            )
+        else:
+            st.info("No entitlements found for that email on this server.")
+
     st.markdown("---")
     st.subheader("Not a customer yet?")
     cols = st.columns(len(PACKS))
@@ -133,6 +170,31 @@ if errors:
 if not valid:
     st.error("No valid tokens found. Check your purchase email.")
     st.stop()
+
+# Persist verified entitlements so the buyer doesn't need to re-paste tokens
+# on every visit. Token hash is stored; raw token is not.
+remember = st.checkbox(
+    "Remember my entitlements on this server",
+    value=True,
+    help=(
+        "Stores a SHA-256 hash of each token + email + expiry. The token itself "
+        "is never written to disk. Uncheck for ephemeral viewing on a shared "
+        "machine."
+    ),
+)
+if remember:
+    for raw_tok, payload in zip(tokens, valid):
+        try:
+            upsert_entitlement(
+                raw_tok,
+                email=payload.email,
+                niche=payload.niche,
+                issued_at=payload.issued_at,
+                expires_at=payload.expires_at,
+            )
+        except Exception:
+            # Persistence failure shouldn't block the dashboard.
+            pass
 
 now_ts = int(datetime.now(timezone.utc).timestamp())
 

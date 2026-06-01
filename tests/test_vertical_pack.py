@@ -8,13 +8,23 @@ from core.vertical_pack import build_pack, render_pack_markdown
 from data.crypto_trading_pack import CRYPTO_TRADING_CONTENT
 from data.ai_engineering_pack import AI_ENGINEERING_CONTENT
 from data.indie_saas_pack import INDIE_SAAS_CONTENT
+from data.longevity_pack import LONGEVITY_CONTENT
+from data.personal_finance_pack import PERSONAL_FINANCE_CONTENT
+from data.home_automation_pack import HOME_AUTOMATION_CONTENT
 from data.sources import get_signals
 
 
 SEED_DATE = date(2026, 5, 23)
 
 # Run the structural tests against every shipped pack
-ALL_PACKS = [CRYPTO_TRADING_CONTENT, AI_ENGINEERING_CONTENT, INDIE_SAAS_CONTENT]
+ALL_PACKS = [
+    CRYPTO_TRADING_CONTENT,
+    AI_ENGINEERING_CONTENT,
+    INDIE_SAAS_CONTENT,
+    LONGEVITY_CONTENT,
+    PERSONAL_FINANCE_CONTENT,
+    HOME_AUTOMATION_CONTENT,
+]
 
 
 @pytest.mark.parametrize("content", ALL_PACKS, ids=lambda c: c.niche)

@@ -18,6 +18,17 @@ from core.edge_scorer import score_creator
 from core.niche_analyzer import analyze_niche
 from core.pricing import TIERS, estimate_roi
 from core.report import render_full_report
+from core.trend_store import (
+    count_snapshots,
+    falling_topics,
+    rising_topics,
+    save_snapshot,
+)
+from core.export import (
+    markdown_to_pdf_bytes,
+    opportunities_to_csv,
+    pack_to_csv_bundle,
+)
 from data.creator_seeds import SAMPLE_CREATORS, peer_set
 from data.reddit_source import (
     NICHE_SUBREDDITS,
@@ -34,18 +45,29 @@ from data.youtube_source import (
     refresh_youtube_signals,
     replace_youtube_signals,
 )
+from data.hn_source import (
+    HN_RELEVANT_NICHES,
+    merge_hn_into_reddit,
+    refresh_hn_signals,
+)
 from data.sources import get_signals, list_niches
 from core.vertical_pack import build_pack, render_pack_markdown
 from data.crypto_trading_pack import CRYPTO_TRADING_CONTENT
 from data.ai_engineering_pack import AI_ENGINEERING_CONTENT
 from data.indie_saas_pack import INDIE_SAAS_CONTENT
+from data.longevity_pack import LONGEVITY_CONTENT
+from data.personal_finance_pack import PERSONAL_FINANCE_CONTENT
+from data.home_automation_pack import HOME_AUTOMATION_CONTENT
 
 
 # Registry: niche -> NicheContent. Add packs by importing + registering here.
 VERTICAL_PACKS = {
-    "crypto_trading": CRYPTO_TRADING_CONTENT,
-    "ai_engineering": AI_ENGINEERING_CONTENT,
-    "indie_saas":     INDIE_SAAS_CONTENT,
+    "crypto_trading":   CRYPTO_TRADING_CONTENT,
+    "ai_engineering":   AI_ENGINEERING_CONTENT,
+    "indie_saas":       INDIE_SAAS_CONTENT,
+    "longevity":        LONGEVITY_CONTENT,
+    "personal_finance": PERSONAL_FINANCE_CONTENT,
+    "home_automation":  HOME_AUTOMATION_CONTENT,
 }
 
 
@@ -107,6 +129,16 @@ with st.sidebar:
     youtube_days = st.slider(
         "YouTube window (days)", 7, 90, 30, disabled=not use_live_youtube,
     )
+    use_live_hn = st.toggle(
+        "Augment with Hacker News",
+        value=False,
+        disabled=niche not in HN_RELEVANT_NICHES,
+        help=("Free, no auth. Merges into the reddit signal for tech-adjacent "
+              "niches (ai_engineering, indie_saas, home_automation)."),
+    )
+    hn_days = st.slider(
+        "HN window (days)", 7, 90, 30, disabled=not use_live_hn,
+    )
 
     st.divider()
     st.markdown("**Pricing tiers**")
@@ -123,6 +155,8 @@ def _signals_for(
     substack_days: int,
     use_live_youtube: bool,
     youtube_days: int,
+    use_live_hn: bool = False,
+    hn_days: int = 30,
 ):
     sigs = get_signals(niche)
     if use_live_reddit and niche in NICHE_SUBREDDITS:
@@ -158,12 +192,22 @@ def _signals_for(
                     sigs = replace_youtube_signals(sigs, live, niche)
             except Exception as e:
                 st.warning(f"Live YouTube fetch failed: {e}. Using mock YouTube data.")
+    if use_live_hn and niche in HN_RELEVANT_NICHES:
+        # HN augments reddit-platform topics for tech-adjacent niches.
+        reddit_topics = sorted({s.topic for s in sigs if s.platform == "reddit"})
+        try:
+            hn_live = refresh_hn_signals(niche, reddit_topics, days_window=hn_days)
+            if hn_live:
+                sigs = merge_hn_into_reddit(sigs, hn_live, niche)
+        except Exception as e:
+            st.warning(f"Live HN fetch failed: {e}. Skipping HN augmentation.")
     return sigs
 
 
-tab_niche, tab_arb, tab_edge, tab_pricing, tab_report, tab_pack = st.tabs([
+tab_niche, tab_arb, tab_edge, tab_pricing, tab_report, tab_pack, tab_trend = st.tabs([
     "1. Niche scan", "2. Arbitrage opportunities", "3. Edge audit",
     "4. Quote builder", "5. Client report", "6. Vertical packs ($99)",
+    "7. Trends (rising/falling)",
 ])
 
 
@@ -175,6 +219,7 @@ with tab_niche:
         use_live_reddit, reddit_time_filter,
         use_live_substack, substack_days,
         use_live_youtube, youtube_days,
+        use_live_hn, hn_days,
     )
     report = analyze_niche(sigs, niche)
 
@@ -209,6 +254,7 @@ with tab_arb:
         use_live_reddit, reddit_time_filter,
         use_live_substack, substack_days,
         use_live_youtube, youtube_days,
+        use_live_hn, hn_days,
     )
     opps = find_opportunities(
         sigs, niche=niche,
@@ -232,6 +278,12 @@ with tab_arb:
             "EV": round(o.expected_value, 4),
         } for i, o in enumerate(opps)])
         st.dataframe(df, use_container_width=True, hide_index=True)
+        st.download_button(
+            "Download opportunities (CSV)",
+            opportunities_to_csv(opps),
+            file_name=f"pickaxe-{niche}-opportunities.csv",
+            mime="text/csv",
+        )
 
         st.markdown("---")
         st.markdown("### Opportunities grouped by TARGET platform")
@@ -329,6 +381,7 @@ with tab_report:
         use_live_reddit, reddit_time_filter,
         use_live_substack, substack_days,
         use_live_youtube, youtube_days,
+        use_live_hn, hn_days,
     )
     niche_report = analyze_niche(sigs, niche)
     opps = find_opportunities(
@@ -349,12 +402,23 @@ with tab_report:
         edge_handle=edge_handle,
         edge_score=edge_score,
     )
-    st.download_button(
+    col_md, col_pdf = st.columns(2)
+    col_md.download_button(
         "Download Markdown",
         md,
         file_name=f"pickaxe-edge-{niche}-{client_name.replace(' ', '_')}.md",
         mime="text/markdown",
     )
+    try:
+        report_pdf = markdown_to_pdf_bytes(md, title=f"PICKAXE-EDGE - {client_name}")
+        col_pdf.download_button(
+            "Download PDF",
+            report_pdf,
+            file_name=f"pickaxe-edge-{niche}-{client_name.replace(' ', '_')}.pdf",
+            mime="application/pdf",
+        )
+    except Exception as e:
+        col_pdf.warning(f"PDF unavailable: {e}")
     st.markdown(md)
 
 
@@ -387,6 +451,7 @@ with tab_pack:
                 use_live_reddit, reddit_time_filter,
                 use_live_substack, substack_days,
                 use_live_youtube, youtube_days,
+                use_live_hn, hn_days,
             )
             pack = build_pack(
                 content, pack_signals,
@@ -399,12 +464,101 @@ with tab_pack:
             m2.metric("Opportunities", len(pack.arbitrage_opportunities))
             m3.metric("Valid through", pack.valid_through.isoformat())
 
-            st.download_button(
-                "Download pack (Markdown)",
+            dl_md, dl_pdf, dl_csv_opp, dl_csv_cal = st.columns(4)
+            dl_md.download_button(
+                "Markdown",
                 pack_md,
                 file_name=f"pickaxe-pack-{pack_niche}-{pack.generated_on.isoformat()}.md",
                 mime="text/markdown",
                 type="primary",
             )
+            try:
+                pdf_bytes = markdown_to_pdf_bytes(pack_md, title=pack.title)
+                dl_pdf.download_button(
+                    "PDF",
+                    pdf_bytes,
+                    file_name=f"pickaxe-pack-{pack_niche}-{pack.generated_on.isoformat()}.pdf",
+                    mime="application/pdf",
+                )
+            except Exception as e:
+                dl_pdf.warning(f"PDF unavailable: {e}")
+
+            csv_bundle = pack_to_csv_bundle(pack)
+            opp_csv = csv_bundle.get(f"{pack_niche}_opportunities.csv", "")
+            cal_csv = csv_bundle.get(f"{pack_niche}_calendar.csv", "")
+            if opp_csv:
+                dl_csv_opp.download_button(
+                    "Opportunities CSV",
+                    opp_csv,
+                    file_name=f"pickaxe-{pack_niche}-opportunities.csv",
+                    mime="text/csv",
+                )
+            if cal_csv:
+                dl_csv_cal.download_button(
+                    "Calendar CSV",
+                    cal_csv,
+                    file_name=f"pickaxe-{pack_niche}-calendar.csv",
+                    mime="text/csv",
+                )
+
             with st.expander("Preview the pack inline"):
                 st.markdown(pack_md)
+
+
+# ---------------- TAB 7: TRENDS ----------------
+with tab_trend:
+    st.subheader(f"Trend velocity: `{niche}`")
+    st.caption(
+        "Save snapshots of the current signals over time. After 2+ snapshots, "
+        "the tool computes per-topic slope and surfaces rising / falling topics. "
+        "Buyers of the $49 refresh get a diff between consecutive snapshots."
+    )
+
+    n_snaps = count_snapshots(niche)
+    col_a, col_b, col_c = st.columns(3)
+    col_a.metric("Snapshots stored", n_snaps)
+    col_b.metric("Niche", niche)
+    col_c.metric("Window (days)", 90)
+
+    if st.button("Capture snapshot now"):
+        sigs_for_snap = _signals_for(
+            niche,
+            use_live_reddit, reddit_time_filter,
+            use_live_substack, substack_days,
+            use_live_youtube, youtube_days,
+            use_live_hn, hn_days,
+        )
+        sid = save_snapshot(sigs_for_snap, niche=niche, source="ui_manual")
+        st.success(f"Snapshot #{sid} saved with {len(sigs_for_snap)} signals.")
+        st.rerun()
+
+    if n_snaps < 2:
+        st.info(
+            "Need at least 2 snapshots over time to compute velocity. "
+            "Capture one now; come back tomorrow and capture again."
+        )
+    else:
+        rising = rising_topics(niche, top_n=10)
+        falling = falling_topics(niche, top_n=10)
+
+        col_r, col_f = st.columns(2)
+        with col_r:
+            st.markdown("**Rising** (positive slope)")
+            if not rising:
+                st.write("- (none in window)")
+            for v in rising:
+                st.write(
+                    f"- `{v.topic}` on **{v.platform}** "
+                    f"({v.first_score:.2f} -> {v.last_score:.2f}, "
+                    f"slope {v.slope_per_day:+.4f}/day over {v.span_days:.1f}d)"
+                )
+        with col_f:
+            st.markdown("**Falling** (negative slope)")
+            if not falling:
+                st.write("- (none in window)")
+            for v in falling:
+                st.write(
+                    f"- `{v.topic}` on **{v.platform}** "
+                    f"({v.first_score:.2f} -> {v.last_score:.2f}, "
+                    f"slope {v.slope_per_day:+.4f}/day over {v.span_days:.1f}d)"
+                )

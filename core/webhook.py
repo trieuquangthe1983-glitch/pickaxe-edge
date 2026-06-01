@@ -27,9 +27,12 @@ from core.refresh_token import generate_token
 # Gumroad permalink -> niche. Set the LEFT side to YOUR product's URL slug
 # (the part after gumroad.com/l/). Default set is illustrative.
 DEFAULT_PRODUCT_TO_NICHE: dict[str, str] = {
-    "pickaxe-crypto":   "crypto_trading",
-    "pickaxe-ai-eng":   "ai_engineering",
-    "pickaxe-saas":     "indie_saas",
+    "pickaxe-crypto":    "crypto_trading",
+    "pickaxe-ai-eng":    "ai_engineering",
+    "pickaxe-saas":      "indie_saas",
+    "pickaxe-longevity": "longevity",
+    "pickaxe-finance":   "personal_finance",
+    "pickaxe-home-auto": "home_automation",
 }
 
 
