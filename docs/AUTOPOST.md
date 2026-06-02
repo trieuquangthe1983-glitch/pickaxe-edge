@@ -68,16 +68,33 @@ targeted briefs automatically.
 1. Log in to the Reddit account you'll post from.
 2. Go to https://www.reddit.com/prefs/apps
 3. Scroll down -> **"create another app..."**
-4. Fill in:
+4. Fill in (type the REAL values, not these labels):
    - **name**: `pickaxe-edge`
-   - type: select **script**
-   - **description**: anything
-   - **about url**: leave blank or your site
-   - **redirect uri**: `http://localhost:8080` (required but unused for script apps)
+   - type: **click the `script` radio button** so it's selected (not web/installed)
+   - **description**: any real text, e.g. `personal posting tool`
+   - **about url**: **LEAVE COMPLETELY EMPTY** (do not type words here — a
+     non-URL value silently blocks the create button)
+   - **redirect uri**: `http://localhost:8080` (required even though unused)
 5. Click **create app**.
-6. You now see:
-   - **client_id**: the short string UNDER the app name (top-left, ~14 chars).
-   - **secret**: the longer `secret` field.
+6. You now see, in the app box:
+   ```
+   pickaxe-edge
+   personal use script
+   abc123XYZ_def           <- THIS is client_id (~14-22 chars, right under
+                              "personal use script", NO label — easy to miss)
+   secret   aBcD1234...    <- this is client_secret
+   ```
+
+#### "create app" button does nothing / won't create — checklist
+- **about url has text in it** -> clear it completely. Most common cause.
+- **script radio not selected** -> click the circle so it fills in.
+- **email not verified** on the Reddit account -> Settings -> Account ->
+  verify email, then retry. Reddit blocks app creation for unverified accounts.
+- **wrong page** -> use the classic URL `https://www.reddit.com/prefs/apps`
+  (the new Developer Platform portal is different). Scroll to the bottom.
+- **new / low-karma account** -> Reddit may block it. Don't let this stall you:
+  run PLANT FLAG with `--publish markdown_queue` and post manually. Add the
+  Reddit API later once the account has standing.
 
 ### Step 2 — Pick your target subreddit
 
