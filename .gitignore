@@ -22,3 +22,6 @@ run_daily_dig.cmd
 publish_queue.txt
 *.db
 .pickaxe-edge/
+
+# Generated buy page may embed VPBank account — never commit it
+buy.html
