@@ -69,15 +69,21 @@ so the weekly review sees what the daily job logged.
 Run PowerShell **as Administrator**:
 
 ```powershell
+# NOTE: do NOT name the variable $args — that's a reserved PowerShell automatic
+# variable (an array), and -Argument will reject it. Use $taskArgs.
 $py   = (Get-Command python).Source
 $proj = "C:\Users\Administrator\pickaxe-edge"
-$args = "$proj\scripts\daily_dig.py crypto_trading --publish markdown_queue --queue $proj\publish_queue.txt"
+$taskArgs = "$proj\scripts\daily_dig.py crypto_trading --publish markdown_queue --queue $proj\publish_queue.txt"
 
-$action  = New-ScheduledTaskAction -Execute $py -Argument $args -WorkingDirectory $proj
-$trigger = New-ScheduledTaskTrigger -Daily -At 8:00am
+$action   = New-ScheduledTaskAction -Execute $py -Argument $taskArgs -WorkingDirectory $proj
+$trigger  = New-ScheduledTaskTrigger -Daily -At 8:00am
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -DontStopOnIdleEnd
 Register-ScheduledTask -TaskName "Pickaxe Daily Dig" -Action $action -Trigger $trigger -Settings $settings -Description "Generate + log today's self-mining brief"
 ```
+
+> If `$py` comes back empty (you use the `py` launcher, not `python`), hardcode
+> the full path instead, e.g.
+> `$py = "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe"`.
 
 ### Test it immediately (don't wait until 08:00)
 
