@@ -220,12 +220,130 @@ class WebhookPublisher:
             )
 
 
+@dataclass
+class RedditPublisher:
+    """Real auto-post to Reddit via the OAuth API (script app, password grant).
+
+    Reddit is the ONLY one of the 6 platforms with a free, usable posting API,
+    so this is a genuine end-to-end auto-poster (no Make/Zapier hub needed).
+    It posts ONLY drafts whose target_platform == 'reddit'; other drafts are
+    returned as skipped so a mixed daily run doesn't error.
+
+    Auth: create a 'script' app at https://www.reddit.com/prefs/apps to get a
+    client_id + secret, then use your account username/password. See AUTOPOST.md.
+
+    `fetch_token` and `fetch_submit` are injectable for tests (no network).
+    """
+    client_id: str
+    client_secret: str
+    username: str
+    password: str
+    subreddit: str
+    user_agent: str = "pickaxe-edge/0.1 (self-mining auto-poster)"
+    name: str = "reddit"
+
+    def _build_title(self, draft: PostDraft) -> str:
+        title = (draft.hook or draft.topic).strip()
+        return title[:300]  # Reddit hard limit
+
+    def _build_selftext(self, draft: PostDraft) -> str:
+        lines = [
+            f"_(Validated on {draft.source_platform}; adapting here.)_",
+            "",
+        ]
+        lines += [f"{i}. {step}" for i, step in enumerate(draft.body_outline, 1)]
+        if draft.cta and draft.cta != "-":
+            lines += ["", draft.cta]
+        return "\n".join(lines)
+
+    def _get_token(self, fetch_token) -> str:
+        import base64
+        auth = base64.b64encode(
+            f"{self.client_id}:{self.client_secret}".encode()
+        ).decode()
+        url = "https://www.reddit.com/api/v1/access_token"
+        data = urllib.parse.urlencode({
+            "grant_type": "password",
+            "username": self.username,
+            "password": self.password,
+        }).encode()
+        headers = {
+            "Authorization": f"Basic {auth}",
+            "User-Agent": self.user_agent,
+            "Content-Type": "application/x-www-form-urlencoded",
+        }
+        if fetch_token is not None:
+            resp = fetch_token(url, data, headers)
+        else:
+            req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=15) as r:
+                resp = json.load(r)
+        token = (resp or {}).get("access_token")
+        if not token:
+            raise RuntimeError(f"no access_token in response: {resp}")
+        return token
+
+    def publish(self, draft: PostDraft, *, fetch_token=None, fetch_submit=None) -> PublishResult:
+        if draft.target_platform != "reddit":
+            return PublishResult(
+                ok=False, backend=self.name,
+                detail=f"skipped: draft targets {draft.target_platform}, not reddit",
+                draft=draft,
+            )
+        if not all([self.client_id, self.client_secret, self.username,
+                    self.password, self.subreddit]):
+            return PublishResult(
+                ok=False, backend=self.name,
+                detail="reddit credentials/subreddit not fully configured", draft=draft,
+            )
+        try:
+            token = self._get_token(fetch_token)
+            url = "https://oauth.reddit.com/api/submit"
+            data = urllib.parse.urlencode({
+                "api_type": "json",
+                "sr": self.subreddit,
+                "kind": "self",
+                "title": self._build_title(draft),
+                "text": self._build_selftext(draft),
+            }).encode()
+            headers = {
+                "Authorization": f"bearer {token}",
+                "User-Agent": self.user_agent,
+                "Content-Type": "application/x-www-form-urlencoded",
+            }
+            if fetch_submit is not None:
+                resp = fetch_submit(url, data, headers)
+            else:
+                req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    resp = json.load(r)
+            errors = (((resp or {}).get("json") or {}).get("errors")) or []
+            if errors:
+                return PublishResult(
+                    ok=False, backend=self.name,
+                    detail=f"reddit rejected: {errors[0]}", draft=draft,
+                )
+            posted_url = (((resp.get("json") or {}).get("data")) or {}).get("url", "")
+            return PublishResult(
+                ok=True, backend=self.name,
+                detail=f"posted to r/{self.subreddit}: {posted_url}".strip(),
+                draft=draft,
+            )
+        except Exception as e:
+            return PublishResult(
+                ok=False, backend=self.name,
+                detail=f"reddit post failed: {e}", draft=draft,
+            )
+
+
 def publisher_from_env(env: dict | None = None) -> Publisher:
     """Pick a publisher from environment.
 
-    PICKAXE_PUBLISHER = dry_run (default) | markdown_queue | webhook
-    PICKAXE_QUEUE_PATH = file path (for markdown_queue)
-    PICKAXE_PUBLISH_WEBHOOK = url (for webhook)
+    PICKAXE_PUBLISHER = dry_run (default) | markdown_queue | webhook | reddit
+    PICKAXE_QUEUE_PATH      = file path (markdown_queue)
+    PICKAXE_PUBLISH_WEBHOOK = url (webhook)
+    REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET / REDDIT_USERNAME /
+    REDDIT_PASSWORD / REDDIT_SUBREDDIT / REDDIT_USER_AGENT  (reddit)
     """
     import os
     e = env if env is not None else os.environ
@@ -234,4 +352,14 @@ def publisher_from_env(env: dict | None = None) -> Publisher:
         return MarkdownQueuePublisher(path=e.get("PICKAXE_QUEUE_PATH", "publish_queue.txt"))
     if mode == "webhook":
         return WebhookPublisher(webhook_url=e.get("PICKAXE_PUBLISH_WEBHOOK", ""))
+    if mode == "reddit":
+        return RedditPublisher(
+            client_id=e.get("REDDIT_CLIENT_ID", ""),
+            client_secret=e.get("REDDIT_CLIENT_SECRET", ""),
+            username=e.get("REDDIT_USERNAME", ""),
+            password=e.get("REDDIT_PASSWORD", ""),
+            subreddit=e.get("REDDIT_SUBREDDIT", ""),
+            user_agent=e.get("REDDIT_USER_AGENT",
+                             "pickaxe-edge/0.1 (self-mining auto-poster)"),
+        )
     return DryRunPublisher()
