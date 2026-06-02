@@ -78,7 +78,8 @@ col1, col2 = st.columns(2)
 with col1:
     verify_clicked = st.button("Verify token", type="secondary")
 with col2:
-    st.caption("Don't have a token? Buy a pack at the link in the original email.")
+    st.page_link("pages/5_Buy.py", label="Don't have a token? Buy a pack",
+                 icon=":material/shopping_cart:")
 
 if verify_clicked or token_input:
     token = (token_input or "").strip()

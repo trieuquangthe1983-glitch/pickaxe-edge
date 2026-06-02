@@ -7,8 +7,10 @@ injected by the caller from env/secrets so nothing sensitive is committed.
 
 from __future__ import annotations
 
+import json
 import urllib.parse
 from dataclasses import dataclass
+from typing import Callable
 
 # Catalogue. Niche -> USD price. Refresh is a separate SKU.
 PACK_PRICE_USD: dict[str, int] = {
@@ -79,6 +81,26 @@ def resolve_checkout(niche: str, checkout_map: dict[str, str] | None) -> str:
     if not checkout_map:
         return ""
     return (checkout_map.get(niche) or "").strip()
+
+
+def load_checkout_config(getter: Callable[[str], str]) -> tuple[dict[str, str], str]:
+    """Resolve (per-niche checkout map, refresh checkout url) from a config getter.
+
+    `getter(key) -> str` reads env / Streamlit secrets. Shared by every page so
+    Buy / Buyer Dashboard / Pack Refresh all link consistently. Returns empty
+    values when unset, so callers can fall back to the internal /Buy page.
+    """
+    checkout_map: dict[str, str] = {}
+    raw = (getter("LS_CHECKOUT_JSON") or "").strip()
+    if raw:
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict):
+                checkout_map = {str(k): str(v) for k, v in parsed.items()}
+        except Exception:
+            checkout_map = {}
+    refresh_url = (getter("LS_REFRESH_CHECKOUT") or "").strip()
+    return checkout_map, refresh_url
 
 
 @dataclass(frozen=True)

@@ -430,6 +430,8 @@ with tab_pack:
         "evergreen content (hooks, format adaptations, topic taxonomy) with a fresh "
         "live arbitrage snapshot. Buyer gets a 2500+ word Markdown deliverable."
     )
+    st.page_link("pages/5_Buy.py", label="Go to the storefront (card + VietQR)",
+                 icon=":material/storefront:")
 
     if not VERTICAL_PACKS:
         st.warning("No vertical packs registered yet.")

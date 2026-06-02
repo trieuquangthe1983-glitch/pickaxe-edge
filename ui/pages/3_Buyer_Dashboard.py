@@ -28,6 +28,7 @@ if str(ROOT) not in sys.path:
 import streamlit as st
 
 from core.refresh_token import TokenPayload, verify_token
+from core.storefront import load_checkout_config, resolve_checkout
 from core.trend_store import list_entitlements_for_email, upsert_entitlement
 from core.vertical_pack import build_pack, render_pack_markdown
 from data.ai_engineering_pack import AI_ENGINEERING_CONTENT
@@ -48,26 +49,32 @@ PACKS = {
     "home_automation":  HOME_AUTOMATION_CONTENT,
 }
 
-# Gumroad URLs. Update these once you have your real product permalinks.
-GUMROAD_BUY_LINKS = {
-    "crypto_trading":   "https://gumroad.com/l/pickaxe-crypto",
-    "ai_engineering":   "https://gumroad.com/l/pickaxe-ai-eng",
-    "indie_saas":       "https://gumroad.com/l/pickaxe-saas",
-    "longevity":        "https://gumroad.com/l/pickaxe-longevity",
-    "personal_finance": "https://gumroad.com/l/pickaxe-finance",
-    "home_automation":  "https://gumroad.com/l/pickaxe-home-auto",
-}
-GUMROAD_REFRESH_LINK = "https://gumroad.com/l/pickaxe-refresh"
+def _cfg(key: str, default: str = "") -> str:
+    val = os.environ.get(key, "")
+    if not val:
+        try:
+            val = st.secrets.get(key, "")
+        except Exception:
+            val = ""
+    return val or default
 
 
 def _resolve_secret() -> str:
-    secret = os.environ.get("PACK_REFRESH_SECRET", "")
-    if not secret:
-        try:
-            secret = st.secrets.get("PACK_REFRESH_SECRET", "")
-        except Exception:
-            pass
-    return secret
+    return _cfg("PACK_REFRESH_SECRET")
+
+
+# Resolve checkout links once: Lemon Squeezy if configured, else fall back to
+# the internal /Buy page (which also offers VietQR bank transfer for VN buyers).
+CHECKOUT_MAP, REFRESH_CHECKOUT = load_checkout_config(_cfg)
+
+
+def _buy_button(label: str, niche: str, key: str) -> None:
+    """Link to the per-niche Lemon Squeezy checkout, else the internal Buy page."""
+    url = resolve_checkout(niche, CHECKOUT_MAP)
+    if url:
+        st.link_button(label, url, use_container_width=True)
+    else:
+        st.page_link("pages/5_Buy.py", label=label, icon=":material/shopping_cart:")
 
 
 def _verify_many(tokens: list[str], secret: str) -> tuple[list[TokenPayload], list[str]]:
@@ -157,7 +164,7 @@ if not token_text.strip():
         with col:
             st.markdown(f"**{content.title}**")
             st.caption(content.subtitle[:120] + "...")
-            st.link_button(f"Buy {niche} ($99)", GUMROAD_BUY_LINKS[niche])
+            _buy_button(f"Buy {niche} ($99)", niche, key=f"buy_new_{niche}")
     st.stop()
 
 tokens = [t for t in token_text.splitlines() if t.strip()]
@@ -268,7 +275,7 @@ if unowned:
         with col:
             st.markdown(f"**{content.title}**")
             st.caption(content.subtitle[:140] + ("..." if len(content.subtitle) > 140 else ""))
-            st.link_button(f"Buy {niche} ($99)", GUMROAD_BUY_LINKS[niche])
+            _buy_button(f"Buy {niche} ($99)", niche, key=f"buy_more_{niche}")
 
 st.markdown("---")
 st.subheader("Need a refresh?")
@@ -276,7 +283,11 @@ st.caption(
     "Your tokens stay valid for the window shown above. After expiry, "
     "buy a $49 refresh to get a new 90-day token with the latest arbitrage snapshot."
 )
-st.link_button("Buy pack refresh ($49)", GUMROAD_REFRESH_LINK)
+if REFRESH_CHECKOUT:
+    st.link_button("Buy pack refresh ($49)", REFRESH_CHECKOUT)
+else:
+    st.page_link("pages/5_Buy.py", label="Buy pack refresh ($49)",
+                 icon=":material/refresh:")
 
 # Session refresh log
 if st.session_state.refresh_log:
