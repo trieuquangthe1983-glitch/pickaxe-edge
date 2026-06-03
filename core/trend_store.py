@@ -72,6 +72,13 @@ CREATE TABLE IF NOT EXISTS entitlements (
 );
 CREATE INDEX IF NOT EXISTS idx_entitlements_email
     ON entitlements(email);
+
+CREATE TABLE IF NOT EXISTS used_payments (
+    tx_hash     TEXT PRIMARY KEY,   -- on-chain tx, lowercased; redeemed once
+    email       TEXT NOT NULL,
+    niche       TEXT NOT NULL,
+    redeemed_at INTEGER NOT NULL
+);
 """
 
 
@@ -310,3 +317,31 @@ def delete_entitlement(
             (_token_hash(raw_token),),
         )
         return cur.rowcount > 0
+
+
+# ---------------- crypto-payment anti-replay API ----------------
+
+def is_payment_used(tx_hash: str, *, db_path: str | None = None) -> bool:
+    """True if this on-chain tx has already been redeemed for a pack."""
+    path = db_path or default_db_path()
+    with _connect(path) as conn:
+        cur = conn.execute(
+            "SELECT 1 FROM used_payments WHERE tx_hash = ?",
+            ((tx_hash or "").strip().lower(),),
+        )
+        return cur.fetchone() is not None
+
+
+def mark_payment_used(
+    tx_hash: str, email: str, niche: str,
+    *, now_unix: int | None = None, db_path: str | None = None,
+) -> None:
+    """Record a redeemed tx. Idempotent (INSERT OR IGNORE on the PK)."""
+    path = db_path or default_db_path()
+    ts = now_unix if now_unix is not None else int(time.time())
+    with _connect(path) as conn:
+        conn.execute(
+            "INSERT OR IGNORE INTO used_payments (tx_hash, email, niche, redeemed_at) "
+            "VALUES (?, ?, ?, ?)",
+            ((tx_hash or "").strip().lower(), email, niche, ts),
+        )

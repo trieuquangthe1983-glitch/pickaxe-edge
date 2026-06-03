@@ -114,6 +114,11 @@ for i, offer in enumerate(offers):
                 st.button("Buy with card (soon)", disabled=True,
                           use_container_width=True, key=f"cc_{offer.niche}")
 
+            # Crypto (USDT) — KYC-free, works for international buyers
+            st.page_link("pages/6_Pay_with_Crypto.py",
+                         label="Pay with USDT (crypto)",
+                         icon=":material/currency_bitcoin:")
+
             # Bank transfer (VietQR)
             if offer.vietqr_url:
                 with st.expander("Pay by bank transfer (VN, 0% fee)"):

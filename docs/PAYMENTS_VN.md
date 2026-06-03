@@ -1,5 +1,15 @@
 # Payments for a Vietnam-based seller — no PayPal required
 
+> **UPDATE — Lemon Squeezy does NOT support Vietnam sellers** (identity
+> verification fails for VN). Same for Stripe/Paddle/Polar. Don't fight it.
+> The working rails for a VN crypto seller are:
+> - **Rail C — USDT on-chain** (international buyers, KYC-free) — see
+>   `docs/PAYMENTS_CRYPTO.md`. **This is the recommended cross-border rail.**
+> - **Rail B — VietQR** (Vietnamese buyers, 0% fee) — below, still valid.
+> - Rail A (Lemon Squeezy) below is kept for reference but is NOT usable from
+>   Vietnam. Skip it.
+
+
 The blocker with Gumroad was payout: Gumroad pays international sellers via
 PayPal, and PayPal + VPBank verification is painful. This guide sets up two
 PayPal-free rails:
