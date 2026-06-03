@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from core.env_loader import load_dotenv  # noqa: E402
+load_dotenv()
 from core import campaign_store as cs  # noqa: E402
 from core.weekly_review import build_review  # noqa: E402
 from webhook_server.email_provider import get_sender_from_env  # noqa: E402

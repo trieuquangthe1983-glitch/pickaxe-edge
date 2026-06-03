@@ -27,6 +27,8 @@ if str(ROOT) not in sys.path:
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import JSONResponse
 
+from core.env_loader import load_dotenv
+load_dotenv()
 from core.webhook import DEFAULT_PRODUCT_TO_NICHE, handle_gumroad_ping
 from core.webhook_lemonsqueezy import handle_lemonsqueezy_event
 from webhook_server.email_provider import get_sender_from_env

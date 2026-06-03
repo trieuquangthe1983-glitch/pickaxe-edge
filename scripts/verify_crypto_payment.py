@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from core.env_loader import load_dotenv  # noqa: E402
+load_dotenv()
 from core.crypto_payment import handle_crypto_payment  # noqa: E402
 from core.storefront import PACK_PRICE_USD  # noqa: E402
 from core.trend_store import is_payment_used, mark_payment_used  # noqa: E402

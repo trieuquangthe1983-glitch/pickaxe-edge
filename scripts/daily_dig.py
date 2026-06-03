@@ -29,6 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from core.env_loader import load_dotenv  # noqa: E402
+load_dotenv()
 from core.arbitrage_engine import find_opportunities  # noqa: E402
 from core.campaign import build_campaign  # noqa: E402
 from core import campaign_store as cs  # noqa: E402
