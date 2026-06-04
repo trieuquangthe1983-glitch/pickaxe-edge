@@ -41,6 +41,22 @@ def default_db_path() -> str:
     return str(home / "snapshots.db")
 
 
+def _ensure_parent_dir(db_path: str) -> None:
+    """Create the DB's parent directory if missing, so sqlite can open the file.
+
+    Prevents 'unable to open database file' when PICKAXE_DB_PATH points at a
+    directory that doesn't exist yet (e.g. a fresh Render disk, or a path copied
+    from another OS). Failures are swallowed — the connect attempt will surface
+    a clear error if the path is truly unusable.
+    """
+    try:
+        parent = Path(db_path).expanduser().parent
+        if str(parent):
+            parent.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        pass
+
+
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS snapshots (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -84,6 +100,7 @@ CREATE TABLE IF NOT EXISTS used_payments (
 
 @contextmanager
 def _connect(db_path: str):
+    _ensure_parent_dir(db_path)
     conn = sqlite3.connect(db_path)
     try:
         conn.executescript(_SCHEMA)

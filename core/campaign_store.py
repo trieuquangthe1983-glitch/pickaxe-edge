@@ -17,7 +17,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Optional
 
-from .trend_store import default_db_path
+from .trend_store import _ensure_parent_dir, default_db_path
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS campaigns (
@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS outcomes (
 
 @contextmanager
 def _connect(db_path: str):
+    _ensure_parent_dir(db_path)
     conn = sqlite3.connect(db_path)
     try:
         conn.execute("PRAGMA foreign_keys = ON")
