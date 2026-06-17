@@ -23,7 +23,10 @@ from core.arbitrage_engine import find_opportunities
 from core.campaign import build_campaign, render_campaign_markdown
 from core import campaign_store as cs
 from core.learner import evaluate, render_learning_markdown
+import json
+
 from core.publisher import briefs_for_date
+from core.x_writer import compose_for_platform, compose_x_thread
 from data.sources import get_signals
 
 from data.crypto_trading_pack import CRYPTO_TRADING_CONTENT
@@ -117,9 +120,52 @@ with tab_brief:
         st.info("Rest / plan day — no post scheduled. Review last week's learner report.")
     else:
         st.success(f"{len(drafts)} post(s) scheduled for {brief_date.isoformat()}.")
+        niche_content = PACKS.get(campaign.niche)
         for i, d in enumerate(drafts):
             with st.expander(f"{d.target_platform.upper()} · {d.topic}", expanded=True):
+                st.markdown("**Brief (outline)**")
                 st.code(d.to_text(), language="text")
+
+                # Ready-to-paste post in the draft's NATIVE platform format.
+                native = compose_for_platform(d, niche_content, d.target_platform)
+                st.markdown(f"**Ready-to-paste {d.target_platform} post**")
+                st.code(native.to_paste_text(), language="text")
+                st.download_button(
+                    f"Download {d.target_platform} post (.txt)",
+                    native.to_paste_text(),
+                    file_name=f"{d.target_platform}-{d.date_iso}-{i}.txt",
+                    mime="text/plain",
+                    key=f"dl_native_{i}",
+                )
+
+                # Always offer an X thread version (X is the primary account) +
+                # JSON for the post_to_x.py auto-poster.
+                xpost = compose_x_thread(d, niche_content)
+                if d.target_platform != "twitter":
+                    st.markdown("**Also as an X thread**")
+                    st.code(xpost.to_paste_text(), language="text")
+                if xpost.fill_slots():
+                    st.caption(
+                        f"Complete the [fill: ...] slot(s) in tweet(s) "
+                        f"{', '.join(map(str, xpost.fill_slots()))} with real data "
+                        f"before posting — never invent numbers."
+                    )
+                cdl1, cdl2 = st.columns(2)
+                cdl1.download_button(
+                    "Download X thread (.txt)",
+                    xpost.to_paste_text(),
+                    file_name=f"x-thread-{d.date_iso}-{i}.txt",
+                    mime="text/plain",
+                    key=f"dl_x_{i}",
+                )
+                cdl2.download_button(
+                    "Download X thread (.json for post_to_x.py)",
+                    json.dumps(xpost.to_post_to_x_json(), ensure_ascii=False, indent=2),
+                    file_name=f"x-thread-{d.date_iso}-{i}.json",
+                    mime="application/json",
+                    key=f"dl_xjson_{i}",
+                )
+
                 if st.button(f"Log as planned (#{i})", key=f"plan_{i}"):
                     iid = cs.add_content_item(
                         campaign_id=campaign.campaign_id, date_iso=d.date_iso,
