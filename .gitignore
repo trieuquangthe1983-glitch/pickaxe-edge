@@ -14,7 +14,8 @@ dist/
 
 # Secrets — NEVER commit these
 .streamlit/secrets.toml
-*.cmd                    # automation wrappers contain API keys
+# automation wrappers contain API keys
+*.cmd
 run_weekly_review.cmd
 run_daily_dig.cmd
 
